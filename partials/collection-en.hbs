@@ -1,0 +1,25 @@
+<div lang="en">
+    <section class="collection-hero">
+        <div class="gh-container collection-hero-inner">
+            <div><span class="hero-eyebrow">ENGLISH RESOURCE LIBRARY</span><h1>Put Codex to work.</h1></div>
+            <p>From your first task to team-scale workflows. Every guide comes with practical steps, prompts, and lessons learned.</p>
+        </div>
+    </section>
+    <section class="resource-library gh-container" id="resources" data-resource-library>
+        <div class="library-toolbar">
+            <div class="filter-group" role="group" aria-label="Article categories">
+                <button class="is-active" type="button" data-filter="all" aria-controls="resources-list" aria-pressed="true">All</button>
+                <button type="button" data-filter="getting-started" aria-controls="resources-list" aria-pressed="false">Getting started</button>
+                <button type="button" data-filter="prompting" aria-controls="resources-list" aria-pressed="false">Prompting</button>
+                <button type="button" data-filter="workflows" aria-controls="resources-list" aria-pressed="false">Workflows</button>
+                <button type="button" data-filter="knowledge-business" aria-controls="resources-list" aria-pressed="false">Knowledge business</button>
+            </div>
+            <label class="resource-search"><span class="sr-only">Search articles on this page</span><span aria-hidden="true">⌕</span><input type="search" data-resource-search placeholder="Search this page…"></label>
+        </div>
+        <p class="filter-summary" aria-live="polite" data-filter-summary></p>
+        <div class="resource-grid" id="resources-list" data-resource-results>{{#foreach posts}}{{> "card"}}{{/foreach}}</div>
+        <p class="no-results" data-no-results hidden>No articles on this page match. Try another filter or use site search in the header.</p>
+        <nav class="gh-pagination" aria-label="Article pagination">{{pagination}}</nav>
+    </section>
+    {{> "newsletter" language="en" newsletter=@custom.en_newsletter_name next_issue=@custom.next_issue_topic_en}}
+</div>

@@ -1,0 +1,44 @@
+<section class="newsletter-panel" aria-labelledby="newsletter-title-{{language}}" lang="{{language}}">
+    <div class="newsletter-copy">
+        <span class="section-kicker">{{#match language "en"}}PRACTICAL FIELD NOTES{{else}}工作流实战手记{{/match}}</span>
+        <h2 id="newsletter-title-{{language}}">{{#match language "en"}}See exactly how a Codex workflow succeeds—and where it breaks.{{else}}看清一个 Codex 工作流如何成功，也看它在哪里失败。{{/match}}</h2>
+        <p>{{#match language "en"}}Each field note includes key prompts, changes, failure notes, and a reusable checklist.{{else}}每篇手记包含关键提示词、修改前后、失败复盘和可复制检查清单。{{/match}}</p>
+    </div>
+    <div class="newsletter-evidence">
+        <div class="next-issue-card">
+            <span>{{#match language "en"}}COMING NEXT{{else}}下期预告{{/match}}</span>
+            <strong>{{next_issue}}</strong>
+        </div>
+        {{#match language "en"}}
+            {{#get "posts" filter="tag:hash-en+visibility:public" limit="1"}}
+                {{#foreach posts}}<a class="sample-issue-link" href="{{url}}"><span>READ A SAMPLE ISSUE</span><strong>{{title}}</strong><em>Read before subscribing →</em></a>{{else}}<p>The first free English issue is being prepared. You can subscribe to receive it when it is published.</p>{{/foreach}}
+            {{/get}}
+        {{else}}
+            {{#get "posts" filter="tag:-hash-en+visibility:public" limit="1"}}
+                {{#foreach posts}}<a class="sample-issue-link" href="{{url}}"><span>先读一期样刊</span><strong>{{title}}</strong><em>读完再决定是否订阅 →</em></a>{{else}}<p>首篇免费中文手记正在准备中。你可以订阅，在发布时收到邮件。</p>{{/foreach}}
+            {{/get}}
+        {{/match}}
+    </div>
+    {{#if @site.members_enabled}}
+        {{#if @site.portal_signup_checkbox_required}}
+            <a class="newsletter-portal-button" href="#/portal/signup">{{#match language "en"}}Subscribe free{{else}}免费订阅{{/match}} <span aria-hidden="true">→</span></a>
+        {{else}}
+            <form class="newsletter-form" data-members-form="subscribe">
+                <label class="sr-only" for="newsletter-email-{{language}}">{{#match language "en"}}Email address{{else}}邮箱地址{{/match}}</label>
+                <div class="newsletter-form-row">
+                    <input id="newsletter-email-{{language}}" data-members-email type="email" required autocomplete="email" placeholder="{{#match language "en"}}you@example.com{{else}}你的邮箱{{/match}}">
+                    <input data-members-newsletter type="hidden" value="{{newsletter}}">
+                    <button type="submit">
+                        <span class="button-label">{{#match language "en"}}Subscribe free{{else}}免费订阅{{/match}}</span>
+                        <span class="button-loading">{{#match language "en"}}Sending…{{else}}提交中…{{/match}}</span>
+                    </button>
+                </div>
+                <p class="newsletter-message success-message">{{#match language "en"}}Check your inbox to confirm your subscription.{{else}}请前往邮箱确认订阅。{{/match}}</p>
+                <p class="newsletter-message error-message" data-members-error></p>
+                <p class="newsletter-privacy">{{#match language "en"}}Free to subscribe. Unsubscribe any time.{{else}}免费订阅，可随时退订。{{/match}}</p>
+            </form>
+        {{/if}}
+    {{else}}
+        <p class="newsletter-disabled">{{#match language "en"}}Email subscriptions are not open yet. Browse the published guides for now.{{else}}邮件订阅尚未开放，欢迎先阅读已发布的文章。{{/match}}</p>
+    {{/if}}
+</section>

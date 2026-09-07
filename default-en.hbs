@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{asset "built/index.css"}}">
+    <script src="{{asset "built/index.js"}}" defer></script>
+    <title>{{meta_title}}</title>
+    {{ghost_head}}
+</head>
+<body class="{{body_class}}">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="gh-viewport">
+    <header id="gh-head" class="gh-head">
+        <nav class="gh-head-inner gh-container" aria-label="Main navigation">
+            <div class="gh-head-brand">
+                <a class="gh-head-logo" href="{{@site.url}}" aria-label="{{@site.title}} home">
+                    {{#if @site.logo}}
+                        <img src="{{@site.logo}}" alt="{{@site.title}}">
+                    {{else}}
+                        <span class="brand-mark">V</span>
+                        <span class="brand-name">{{@site.title}}</span>
+                    {{/if}}
+                </a>
+                <button class="gh-burger" type="button" aria-label="Open menu" aria-controls="site-menu" aria-expanded="false">
+                    <span class="gh-burger-box"><span class="gh-burger-inner"></span></span>
+                </button>
+            </div>
+            <div id="site-menu" class="gh-head-menu">{{navigation}}</div>
+            <div class="gh-head-actions">
+                <div class="language-switch" aria-label="Language">
+                    <a href="{{@site.url}}/zh/" lang="zh-CN">中</a><span aria-hidden="true">/</span><a href="{{@site.url}}/en/">EN</a>
+                </div>
+                <div class="gh-head-actions-list">
+                    {{search}}
+                    {{#if @site.members_enabled}}
+                        {{^if @member}}<a class="gh-button gh-button-primary" href="{{@site.url}}/en/#newsletter-title-en">Subscribe free</a>{{else}}<a class="gh-button" href="#/portal/account">Account</a>{{/if}}
+                    {{/if}}
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main id="main-content" class="gh-main">{{{body}}}</main>
+    <footer class="gh-foot">
+        <div class="gh-container gh-foot-grid">
+            <div><a class="footer-brand" href="{{@site.url}}">{{@site.title}}</a><p>Turn real workflows into repeatable capability.<br><span lang="zh-CN">把真实工作流，变成可以复用的能力。</span></p></div>
+            <div class="gh-foot-menu">{{navigation type="secondary"}}</div>
+            <div class="gh-foot-meta"><a href="{{@site.url}}/rss/">RSS</a><span>&copy; {{date format="YYYY"}} {{@site.title}}</span><span>Built with <a href="https://ghost.org" target="_blank" rel="noopener">Ghost</a></span></div>
+        </div>
+    </footer>
+</div>
+{{ghost_foot}}
+</body>
+</html>

@@ -1,0 +1,145 @@
+{
+    "name": "vemo-codex-lab",
+    "description": "A bilingual Codex resource hub and newsletter theme for Ghost",
+    "version": "0.1.0",
+    "engines": {
+        "ghost": ">=5.0.0"
+    },
+    "license": "MIT",
+    "scripts": {
+        "dev": "rollup -c --environment BUILD:development -w",
+        "build": "rollup -c --environment BUILD:production",
+        "zip": "pnpm build && bestzip vemo-codex-lab.zip assets/* partials/* members/* *.hbs package.json",
+        "test": "gscan .",
+        "pretest": "pnpm zip",
+        "test:ci": "gscan --fatal --verbose .",
+        "pretest:ci": "pnpm zip"
+    },
+    "packageManager": "pnpm@11.17.0",
+    "author": {
+        "name": "Vemo",
+        "email": "vemodalen-x@users.noreply.github.com"
+    },
+    "gpm": {
+        "type": "theme",
+        "categories": [
+            "Blog",
+            "Newsletter"
+        ]
+    },
+    "keywords": [
+        "ghost",
+        "theme",
+        "ghost-theme",
+        "codex",
+        "bilingual",
+        "newsletter"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/vemodalen-x/vemo_blog.git"
+    },
+    "bugs": "https://github.com/vemodalen-x/vemo_blog/issues",
+    "devDependencies": {
+        "@babel/core": "8.0.1",
+        "@babel/preset-env": "8.0.2",
+        "@rollup/plugin-babel": "7.1.0",
+        "@rollup/plugin-commonjs": "29.0.3",
+        "@rollup/plugin-node-resolve": "16.0.3",
+        "@rollup/plugin-terser": "1.0.0",
+        "bestzip": "3.0.1",
+        "gscan": "6.4.2",
+        "postcss": "8.5.15",
+        "postcss-import": "16.1.1",
+        "postcss-preset-env": "11.3.0",
+        "rollup": "4.62.2",
+        "rollup-plugin-livereload": "2.0.5",
+        "rollup-plugin-postcss": "4.0.2"
+    },
+    "browserslist": [
+        "defaults"
+    ],
+    "config": {
+        "card_assets": true,
+        "posts_per_page": 12,
+        "custom": {
+            "hero_eyebrow": {
+                "type": "text",
+                "default": "VEMO STUDIO · CODEX FIELD NOTES",
+                "group": "homepage"
+            },
+            "hero_title_zh": {
+                "type": "text",
+                "default": "用 Codex，把一个真实任务做到可验收",
+                "group": "homepage"
+            },
+            "hero_title_en": {
+                "type": "text",
+                "default": "Build a Codex workflow you can verify",
+                "group": "homepage"
+            },
+            "hero_description_zh": {
+                "type": "text",
+                "default": "面向用 AI 做项目的独立开发者与小团队。阅读真实案例、失败记录和可复用模板，并看清每次测试的范围。",
+                "group": "homepage"
+            },
+            "hero_description_en": {
+                "type": "text",
+                "default": "For independent builders and small teams using AI: practical cases, failure notes, reusable templates, and clear test limitations.",
+                "group": "homepage"
+            },
+            "show_terminal_demo": {
+                "type": "boolean",
+                "default": true,
+                "group": "homepage"
+            },
+            "zh_newsletter_name": {
+                "type": "text",
+                "default": "中文周报"
+            },
+            "en_newsletter_name": {
+                "type": "text",
+                "default": "English Weekly"
+            },
+            "next_issue_topic_zh": {
+                "type": "text",
+                "default": "下期：把一句模糊需求改写成可验收的 Codex 任务"
+            },
+            "next_issue_topic_en": {
+                "type": "text",
+                "default": "Next: Turn a vague request into a verifiable Codex task"
+            },
+            "show_author": {
+                "type": "boolean",
+                "default": true,
+                "group": "post"
+            },
+            "show_related_articles": {
+                "type": "boolean",
+                "default": true,
+                "group": "post"
+            }
+        },
+        "image_sizes": {
+            "xxs": {
+                "width": 30
+            },
+            "xs": {
+                "width": 100
+            },
+            "s": {
+                "width": 300
+            },
+            "m": {
+                "width": 600
+            },
+            "l": {
+                "width": 1200
+            },
+            "xl": {
+                "width": 2000
+            }
+        }
+    },
+    "type": "module"
+}

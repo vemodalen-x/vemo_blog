@@ -1,0 +1,88 @@
+{{!< default}}
+
+{{#post}}
+<article class="article-shell {{post_class}}" {{#has tag="#en"}}lang="en"{{else}}lang="zh-CN"{{/has}}>
+    <header class="article-header gh-container">
+        <div class="article-breadcrumb">
+            {{#has tag="#en"}}<a href="{{@site.url}}/en/">Resources</a>{{else}}<a href="{{@site.url}}/zh/">资源库</a>{{/has}}
+            <span aria-hidden="true">/</span>
+            {{#if primary_tag}}{{#has tag="#en"}}<a href="{{@site.url}}/en/?topic={{primary_tag.slug}}#resources">{{primary_tag.name}}</a>{{else}}<a href="{{@site.url}}/zh/?topic={{primary_tag.slug}}#resources">{{primary_tag.name}}</a>{{/has}}{{/if}}
+        </div>
+        <div class="article-header-grid">
+            <div>
+                <div class="article-meta-top">
+                    {{#if primary_tag}}<span class="article-tag">{{primary_tag.name}}</span>{{/if}}
+                    {{#has visibility="paid"}}<span class="article-access">PRO</span>{{/has}}
+                    {{#has visibility="members"}}<span class="article-access">MEMBER</span>{{/has}}
+                </div>
+                <h1>{{title}}</h1>
+                {{#if custom_excerpt}}<p class="article-excerpt">{{custom_excerpt}}</p>{{/if}}
+                <div class="article-byline">
+                    {{#if @custom.show_author}}
+                        <span>{{#has tag="#en"}}By{{else}}作者{{/has}} {{#foreach authors}}<a href="{{url}}">{{name}}</a>{{/foreach}}</span>
+                    {{/if}}
+                    <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="YYYY.MM.DD"}}</time>
+                    <span>{{reading_time}}</span>
+                    {{#if @member}}<span>{{#has tag="#en"}}Member edition{{else}}会员版本{{/has}}</span>{{/if}}
+                </div>
+            </div>
+            <div class="article-issue" aria-hidden="true"><span>FIELD NOTE</span><strong>{{date format="YY.MM"}}</strong></div>
+        </div>
+        {{#if feature_image}}
+            <figure class="article-feature">
+                <picture>
+                    <source srcset="{{img_url feature_image size="m" format="avif"}} 600w, {{img_url feature_image size="l" format="avif"}} 1200w, {{img_url feature_image size="xl" format="avif"}} 2000w" sizes="(min-width: 1200px) 1200px, 94vw" type="image/avif">
+                    <source srcset="{{img_url feature_image size="m" format="webp"}} 600w, {{img_url feature_image size="l" format="webp"}} 1200w, {{img_url feature_image size="xl" format="webp"}} 2000w" sizes="(min-width: 1200px) 1200px, 94vw" type="image/webp">
+                    <img src="{{img_url feature_image size="l"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" width="1200" height="675">
+                </picture>
+                {{#if feature_image_caption}}<figcaption>{{feature_image_caption}}</figcaption>{{/if}}
+            </figure>
+        {{/if}}
+    </header>
+
+    <div class="article-layout gh-container">
+        <aside class="article-toc" data-toc hidden>
+            <span class="toc-label">{{#has tag="#en"}}ON THIS PAGE{{else}}本文目录{{/has}}</span>
+            <nav aria-label="{{#has tag="#en"}}Table of contents{{else}}文章目录{{/has}}"><ol data-toc-list></ol></nav>
+        </aside>
+        <div class="gh-content article-content" data-article-content>{{content}}</div>
+        <aside class="article-rail">
+            <div class="article-rail-card"><span>{{#has tag="#en"}}USEFUL?{{else}}觉得有用？{{/has}}</span><p>{{#has tag="#en"}}Get the next field note in your inbox.{{else}}下一篇实战手记，直接发到你的邮箱。{{/has}}</p><a href="#article-subscribe">{{#has tag="#en"}}Subscribe →{{else}}订阅周报 →{{/has}}</a></div>
+        </aside>
+    </div>
+
+    <footer class="article-footer gh-container">
+        {{#if tags}}<div class="article-tags">{{#foreach tags visibility="public"}}<a href="{{url}}"># {{name}}</a>{{/foreach}}</div>{{/if}}
+        {{#if @custom.show_author}}
+            {{#foreach authors}}
+                <div class="author-box">
+                    {{#if profile_image}}<img src="{{img_url profile_image size="xs"}}" alt="{{name}}" loading="lazy">{{/if}}
+                    <div><span>AUTHOR · 作者</span><h3><a href="{{url}}">{{name}}</a></h3>{{#if bio}}<p>{{bio}}</p>{{/if}}</div>
+                </div>
+            {{/foreach}}
+        {{/if}}
+        <div id="article-subscribe">
+            {{#has tag="#en"}}{{> "newsletter" language="en" newsletter=@custom.en_newsletter_name next_issue=@custom.next_issue_topic_en}}{{else}}{{> "newsletter" language="zh" newsletter=@custom.zh_newsletter_name next_issue=@custom.next_issue_topic_zh}}{{/has}}
+        </div>
+        {{#if comments}}<section class="article-comments" aria-label="Comments">{{comments}}</section>{{/if}}
+    </footer>
+</article>
+
+{{#if @custom.show_related_articles}}
+    {{#if primary_tag}}
+        <aside class="related-section">
+            <div class="gh-container">
+                <div class="section-heading section-heading-row">
+                    <h2>{{#has tag="#en"}}Continue reading{{else}}继续阅读{{/has}}</h2>
+                    {{#has tag="#en"}}<a href="{{@site.url}}/en/?topic={{primary_tag.slug}}#resources">More in {{primary_tag.name}} →</a>{{else}}<a href="{{@site.url}}/zh/?topic={{primary_tag.slug}}#resources">更多「{{primary_tag.name}}」→</a>{{/has}}
+                </div>
+                {{#has tag="#en"}}
+                    {{#get "posts" filter="tags:[{{primary_tag.slug}}]+tag:hash-en+id:-{{id}}" limit="3" include="tags,authors"}}<div class="resource-grid">{{#foreach posts}}{{> "card"}}{{/foreach}}</div>{{/get}}
+                {{else}}
+                    {{#get "posts" filter="tags:[{{primary_tag.slug}}]+tag:-hash-en+id:-{{id}}" limit="3" include="tags,authors"}}<div class="resource-grid">{{#foreach posts}}{{> "card"}}{{/foreach}}</div>{{/get}}
+                {{/has}}
+            </div>
+        </aside>
+    {{/if}}
+{{/if}}
+{{/post}}

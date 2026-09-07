@@ -1,0 +1,41 @@
+/* Variables
+/* ---------------------------------------------------------- */
+
+:root {
+
+    /* Colours */
+    --color-primary: var(--ghost-accent-color, #3157ff);
+    --color-base: #131411;
+    --color-border: #c9c5ba;
+    --color-bg: #f4f0e7;
+    --color-paper: #fbf9f3;
+    --color-blue: #3157ff;
+    --color-yellow: #e7ff55;
+    --color-coral: #ff735f;
+    --color-mint: #a8e6cf;
+    --color-success: #1a7f55;
+    --color-error: #c93c2b;
+
+    /* Fonts */
+    --font-sans-serif: var(--gh-font-body, "Manrope", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    --font-heading: var(--gh-font-heading, "Manrope", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    --font-serif: "Noto Sans SC", "Songti SC", Georgia, serif;
+    --font-mono: "DM Mono", "SFMono-Regular", Consolas, monospace;
+    --font-light: 100;
+    --font-normal: 400;
+    --font-bold: 700;
+    --font-heavy: 800;
+
+    /* Breakpoints */
+    --xlarge: 1680px;
+    --large: 1280px;
+    --medium: 980px;
+    --small: 740px;
+    --xsmall: 480px;
+
+    /* Sizes */
+    --height: 4rem;
+    --margin: 2rem;
+    --radius: 0;
+
+}

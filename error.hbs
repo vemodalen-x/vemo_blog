@@ -1,0 +1,22 @@
+{{!< default}}
+
+<section class="error-page gh-container">
+    <span class="hero-eyebrow">ERROR · 页面错误</span>
+    <p class="error-code">{{statusCode}}</p>
+    <h1>{{message}}</h1>
+    <p>页面可能已经移动，或链接暂时不可用。<br><span lang="en">This page may have moved, or the link is temporarily unavailable.</span></p>
+    <div class="hero-actions">
+        <a class="button button-dark" href="{{@site.url}}">返回首页 / Home</a>
+        <a class="button button-outline" href="{{@site.url}}/zh/">浏览资源 / Resources</a>
+    </div>
+
+    {{#if errorDetails}}
+        <details class="error-details">
+            <summary>Technical details</summary>
+            {{#foreach errorDetails}}
+                <h2>{{rule}}</h2>
+                {{#foreach failures}}<p><strong>{{ref}}</strong>: {{message}}</p>{{/foreach}}
+            {{/foreach}}
+        </details>
+    {{/if}}
+</section>

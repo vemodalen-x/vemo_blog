@@ -1,0 +1,6 @@
+{{!< default}}
+<section class="archive-page gh-container">
+    {{#tag}}<header class="archive-header"><span class="hero-eyebrow">TOPIC · 专题</span><h1>{{name}}</h1><p>{{#if description}}{{description}}{{else}}A focused collection of field notes and practical guides.{{/if}}</p>{{#if feature_image}}<img src="{{img_url feature_image size="l"}}" alt="{{name}}">{{/if}}</header>{{/tag}}
+    <div class="resource-grid">{{#foreach posts}}{{> "card"}}{{/foreach}}</div>
+    <nav class="gh-pagination" aria-label="Pagination">{{pagination}}</nav>
+</section>
