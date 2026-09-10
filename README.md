@@ -1,15 +1,14 @@
 # Vemo Codex Lab
 
-一个为 Ghost 打造的中英文 Codex 资源库与 Newsletter 主题。首页借鉴资源中心的可发现性和 Newsletter 的订阅路径，但视觉、组件与代码均为独立实现。
+一个为 Ghost 打造的中英文个人博客主题，记录 Vemo 使用 Codex 和本地模型做项目时遇到的问题、证据和检查方法。文章与下载免费；订阅与课程尚未开放，咨询先通过邮件沟通。
 
 ## 本地已实现（不代表线上服务已开通）
 
-- `/`：中英文品牌首页、学习路径、双语最新内容、课程和一对一咨询入口
+- `/`：作者简介、已发表文章和咨询说明入口
 - `/zh/`：中文资源库，支持本页分类筛选与搜索
 - `/en/`：English resource library with localized interface copy
-- 原生 Ghost Members 订阅表单，分别订阅「中文周报」与 `English Weekly`
-- “先读再订”转化路径：代表作、每期固定交付、下期预告和真实样刊
-- 文章目录、滚动定位、代码复制、会员/付费标识、作者、评论、相关文章
+- Ghost Members 订阅模板保留作未来接入；当前站点关闭订阅，不显示可提交表单
+- 文章目录、代码复制、双语版本链接、作者、评论和下载
 - 响应式图片、键盘焦点、跳过导航、减弱动态效果和移动端菜单
 - Rollup 构建、GScan 校验与 GitHub Actions 自动部署
 
@@ -29,24 +28,18 @@
 ## 第一次启用
 
 1. 在 Ghost Admin 的 **Settings → Labs → Routes** 上传 [`routes.yaml.example`](routes.yaml.example)，上传前将文件名改成 `routes.yaml`。
-2. 在 **Settings → Membership → Newsletters** 创建两个 newsletter，名称必须与主题设置一致：
+2. 只有准备好实际发信服务、隐私说明与退订机制后，才在 **Settings → Membership → Newsletters** 创建 newsletter。当前不需要创建：
    - `中文周报`
    - `English Weekly`
-3. 在 **Settings → Design & branding → Customize → Site-wide** 设置 newsletter 名称。
-   - 每次确定选题后，同步更新 `Next issue topic zh/en`，订阅区会自动显示新的下期预告。
-4. 配置 primary navigation，建议：
-   - 中文资源 → `/zh/`
-   - English → `/en/`
-   - 课程 / Course → `/#offers`
-   - 关于 / About → `/about/`
+3. 配置 primary navigation：中文文章 `/zh/`、English `/en/`、关于 `/about/`、咨询 `/consulting/`。
 5. 建立公开标签，推荐 slug：
    - `getting-started`
    - `prompting`
    - `workflows`
    - `knowledge-business`
 6. 英文文章添加私有标签 `#en`；中文文章不要添加。将一篇中文文章标记为 Featured 后，它会自动出现在首页重点位。文章页的主题链接会回到对应语言的资源库，并以 `?topic=标签 slug` 预选筛选，避免把读者带到混合语言的公开标签归档。
-7. 创建并发布 `/consulting/` 页面，写明真实联系渠道、适用范围、交付、时长、报价方式与退款/改期规则。首页会一直链接到该页；请不要以占位邮箱或未经验证的客户结果代替这些信息。
-8. 核对 Hero 标题与简介。当前默认文案说明案例与测试范围，不承诺未经验证的效果或固定更新频率；旧站点需手动更新已保存文案。
+7. 创建并发布 `/consulting/` 页面，说明真实联系渠道、适用范围、交付、时长、报价方式与退款/改期规则。不要以占位邮箱或未经验证的客户结果代替这些信息。
+8. 核对首页与文章文案，区分已完成的个人项目、示意记录和下一步计划。
 
 ## 中英文对应文章与 SEO
 
@@ -62,18 +55,17 @@ Ghost 会自动生成 canonical、Open Graph、Twitter Cards、XML sitemap 和�
 
 ## Newsletter 与付费产品
 
-订阅表单使用 Ghost 官方 `data-members-form="subscribe"` 和 `data-members-newsletter`，订阅成功、加载和错误状态都由 Ghost Members 驱动。若站点要求同意条款复选框，主题会自动改用 Portal 注册流程。
+未来启用订阅时，表单使用 Ghost 官方 `data-members-form="subscribe"` 和 `data-members-newsletter`，状态由 Ghost Members 驱动。当前 `@site.members_enabled` 为 false，因此不会渲染表单。
 
-首页明确区分免费内容、筹备中的专题课程和按范围询价的咨询：
+当前商业状态：
 
-1. 免费双语文章与周报：获得信任和读者反馈
-2. 实战专题：筹备中，未开放购买；不再把“15 位专家”和长期更新当作已经具备的交付
-3. 一对一咨询：先说明一个真实问题，书面确认范围、交付、时间和报价后再预约
-4. 后续可在 Ghost 中创建 paid tier，把已具备交付能力的更新服务设为 paid-only。一次性咨询使用单独报价和支付流程，避免与周期会员混淆
+1. 双语文章与下载：免费，无需注册。
+2. 邮件订阅与课程：尚未开放，不展示可提交入口。
+3. 咨询：先邮件描述具体问题；书面确认范围、交付、时间和报价后，客户再决定是否继续。
 
 正式售卖前需要补上真实定价、退款说明、隐私政策、服务边界和专家内容授权。
 
-截至 2026-09-05 的本地审查没有验证 Ghost 生产后台、支付、确认邮件或 Newsletter 送达。`pnpm test:ci` 验证主题兼容性，不能代替真实订阅与付款验收。部署主题不会自动发布本地文章、上传路由或创建 Newsletters。
+截至 2026-09-10 的本地审查没有验证 Ghost 生产后台、支付、确认邮件或 Newsletter 送达。`pnpm test:ci` 验证主题兼容性，不能代替真实订阅与付款验收。部署静态 MVP 不会自动发布本地文章、上传路由或创建 Newsletters。
 
 网站主题与 Newsletter 邮件模板分别由主题文件和 Ghost 邮件设置控制。原生群发要求见 [Ghost Newsletter 文档](https://docs.ghost.org/newsletters)：自托管需要配置 Mailgun 群发，登录确认邮件使用单独的事务邮件配置。购买托管套餐前核对自定义主题、多 Newsletter 与付费会员是否包含在所选套餐中。
 

@@ -70,27 +70,27 @@
             },
             "hero_title_zh": {
                 "type": "text",
-                "default": "用 Codex，把一个真实任务做到可验收",
+                "default": "Vemo 的笔记",
                 "group": "homepage"
             },
             "hero_title_en": {
                 "type": "text",
-                "default": "Build a Codex workflow you can verify",
+                "default": "Vemo’s notes",
                 "group": "homepage"
             },
             "hero_description_zh": {
                 "type": "text",
-                "default": "面向用 AI 做项目的独立开发者与小团队。阅读真实案例、失败记录和可复用模板，并看清每次测试的范围。",
+                "default": "我用 Codex 写代码，也用本地模型整理自己的资料。这里记录做过的项目，以及仍需要检查的地方。",
                 "group": "homepage"
             },
             "hero_description_en": {
                 "type": "text",
-                "default": "For independent builders and small teams using AI: practical cases, failure notes, reusable templates, and clear test limitations.",
+                "default": "I use Codex to write code and local models to organise my files. These are notes on what I tried and what still needs checking.",
                 "group": "homepage"
             },
             "show_terminal_demo": {
                 "type": "boolean",
-                "default": true,
+                "default": false,
                 "group": "homepage"
             },
             "zh_newsletter_name": {
@@ -103,11 +103,11 @@
             },
             "next_issue_topic_zh": {
                 "type": "text",
-                "default": "下期：把一句模糊需求改写成可验收的 Codex 任务"
+                "default": ""
             },
             "next_issue_topic_en": {
                 "type": "text",
-                "default": "Next: Turn a vague request into a verifiable Codex task"
+                "default": ""
             },
             "show_author": {
                 "type": "boolean",

@@ -34,6 +34,12 @@ function addTableOfContents(content) {
         list.append(item);
     });
     toc.hidden = false;
+    const details = toc.querySelector('[data-toc-details]');
+    if (details) {
+        const narrow = window.matchMedia('(max-width: 900px)');
+        details.open = !narrow.matches;
+        narrow.addEventListener('change', event => { details.open = !event.matches; });
+    }
 
     if (!('IntersectionObserver' in window)) return;
     const links = [...list.querySelectorAll('a')];

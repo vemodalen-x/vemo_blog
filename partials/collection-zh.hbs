@@ -1,23 +1,12 @@
-<section class="collection-hero" lang="zh-CN">
-    <div class="gh-container collection-hero-inner">
-        <div><span class="hero-eyebrow">中文资源库 · CHINESE LIBRARY</span><h1>把 Codex 用进真实工作。</h1></div>
-        <p>从快速开始到团队工作流。每篇文章都给出可操作的步骤、提示词和复盘。</p>
-    </div>
-</section>
+<div lang="zh-CN">
+<header class="collection-hero gh-container"><h1>文章</h1><p>关于 Codex、个人知识库和我做过的小项目。</p></header>
 <section class="resource-library gh-container" id="resources" data-resource-library>
-    <div class="library-toolbar">
-        <div class="filter-group" role="group" aria-label="文章分类">
-            <button class="is-active" type="button" data-filter="all" aria-controls="resources-list" aria-pressed="true">全部</button>
-            <button type="button" data-filter="getting-started" aria-controls="resources-list" aria-pressed="false">快速开始</button>
-            <button type="button" data-filter="prompting" aria-controls="resources-list" aria-pressed="false">提示词</button>
-            <button type="button" data-filter="workflows" aria-controls="resources-list" aria-pressed="false">工作流</button>
-            <button type="button" data-filter="knowledge-business" aria-controls="resources-list" aria-pressed="false">知识商业</button>
-        </div>
-        <label class="resource-search"><span class="sr-only">搜索本页文章</span><span aria-hidden="true">⌕</span><input type="search" data-resource-search placeholder="搜索本页…"></label>
-    </div>
-    <p class="filter-summary" aria-live="polite" data-filter-summary></p>
-    <div class="resource-grid" id="resources-list" data-resource-results>{{#foreach posts}}{{> "card"}}{{/foreach}}</div>
-    <p class="no-results" data-no-results hidden>当前页面没有匹配的文章。试试其他分类，或使用右上角的全站搜索。</p>
-    <nav class="gh-pagination" aria-label="文章分页">{{pagination}}</nav>
-</section>
-{{> "newsletter" language="zh" newsletter=@custom.zh_newsletter_name next_issue=@custom.next_issue_topic_zh}}
+<div class="library-toolbar">
+<div class="filter-group" role="group" aria-label="文章分类"><button class="is-active" type="button" data-filter="all" aria-pressed="true" aria-controls="resources-list">全部文章</button><button type="button" data-filter="workflows" aria-pressed="false" aria-controls="resources-list">资料整理</button></div>
+<label class="resource-search"><span class="sr-only">搜索本页文章</span><input type="search" data-resource-search placeholder="搜索本页文章"></label>
+</div>
+<p class="filter-summary" aria-live="polite" data-filter-summary></p>
+<div id="resources-list" class="resource-grid" data-resource-results>{{#foreach posts}}{{> "card"}}{{/foreach}}</div>
+<p class="no-results" data-no-results hidden>没有匹配的文章，请换一个关键词。</p>
+<nav class="gh-pagination" aria-label="文章分页">{{pagination}}</nav>
+</section></div>
