@@ -1,0 +1,36 @@
+name: Vemo marketing draft operator
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 1 * * 1'
+  pull_request:
+    paths:
+      - 'marketing/**'
+      - '.agents/**'
+      - '.github/workflows/marketing.yml'
+      - 'content.json'
+
+permissions:
+  contents: read
+
+jobs:
+  draft-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run offline tests
+        run: python -m unittest discover -s marketing/tests -v
+      - name: Generate weekly plan and latest-article campaign drafts
+        run: |
+          python -m marketing.agent plan --out marketing-out
+          python -m marketing.agent campaign --slug latest --out marketing-out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vemo-marketing-review
+          path: marketing-out/
+          retention-days: 14
