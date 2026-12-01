@@ -1,0 +1,7 @@
+{{!< default}}
+{{#post}}
+<article class="page-shell {{post_class}}" {{#has tag="#en"}}lang="en"{{else}}lang="zh-CN"{{/has}}>
+<header class="page-header"><h1>{{title}}</h1>{{#if custom_excerpt}}<p>{{custom_excerpt}}</p>{{/if}}</header>
+<div class="gh-content page-content">{{content}}</div>
+</article>
+{{/post}}

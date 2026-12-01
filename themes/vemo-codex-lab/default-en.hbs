@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{asset "built/index.css"}}"><script src="{{asset "built/index.js"}}" defer></script>
+<title>{{meta_title}}</title>{{ghost_head}}
+</head>
+<body class="{{body_class}}">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="gh-viewport">
+<header id="gh-head" class="gh-head">
+<nav class="gh-head-inner gh-container" aria-label="Main navigation">
+<div class="gh-head-brand">
+<a class="gh-head-logo" href="{{@site.url}}/">Vemo Studio</a>
+<button class="gh-burger" type="button" aria-label="Open menu" aria-controls="site-menu" aria-expanded="false"><span class="gh-burger-box"><span class="gh-burger-inner"></span></span></button>
+</div>
+<div id="site-menu" class="gh-head-menu"><ul class="nav"><li><a href="{{@site.url}}/en/">Articles</a></li><li><a href="{{@site.url}}/about-en/">About</a></li><li><a href="{{@site.url}}/consulting-en/">Consulting</a></li></ul></div>
+<div class="gh-head-actions"><a class="language-switch" href="{{@site.url}}/zh/" lang="zh-CN">中文</a></div>
+</nav></header>
+<main id="main-content" class="gh-main">{{{body}}}</main>
+<footer class="publication-footer gh-container" id="subscribe">
+<div><p>Email subscriptions and courses are not available yet.</p><p>&copy; {{date format="YYYY"}} Vemo Studio</p></div>
+<nav aria-label="Footer"><a href="mailto:vemodalenx@gmail.com">Contact Vemo</a><a href="{{@site.url}}/rss/">RSS</a></nav>
+</footer>
+</div>{{ghost_foot}}
+</body></html>

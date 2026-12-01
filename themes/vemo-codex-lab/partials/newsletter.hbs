@@ -1,0 +1,15 @@
+{{#if @site.members_enabled}}
+<section class="newsletter-panel" lang="{{language}}">
+<h2>{{#match language "en"}}New articles by email{{else}}通过邮件接收新文章{{/match}}</h2>
+<p>{{#match language "en"}}Free to subscribe. You can unsubscribe in any email.{{else}}免费订阅，可通过每封邮件中的链接退订。{{/match}}</p>
+{{#if @site.portal_signup_checkbox_required}}
+<a href="#/portal/signup">{{#match language "en"}}Subscribe{{else}}订阅{{/match}}</a>
+{{else}}
+<form class="newsletter-form" data-members-form="subscribe">
+<label for="newsletter-email-{{language}}">{{#match language "en"}}Email address{{else}}邮箱地址{{/match}}</label>
+<div class="newsletter-form-row"><input id="newsletter-email-{{language}}" data-members-email type="email" required autocomplete="email"><input data-members-newsletter type="hidden" value="{{newsletter}}"><button type="submit"><span class="button-label">{{#match language "en"}}Subscribe{{else}}订阅{{/match}}</span><span class="button-loading">{{#match language "en"}}Sending…{{else}}提交中…{{/match}}</span></button></div>
+<p class="success-message">{{#match language "en"}}Check your email to confirm.{{else}}请到邮箱确认订阅。{{/match}}</p><p class="error-message" data-members-error></p>
+</form>
+{{/if}}
+</section>
+{{/if}}

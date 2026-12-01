@@ -27,3 +27,9 @@ The newsletter form submits directly to Buttondown. Buttondown handles confirmat
 - [English RSS](https://vemostudio.vemodalen.chatgpt.site/blog/en/feed.xml)
 
 Sending editions is managed separately in Buttondown. Its Feeds settings can use the RSS feed for the chosen language.
+
+## Ghost 主题 / Ghost theme
+
+独立的双语 Ghost 主题位于 [themes/vemo-codex-lab](themes/vemo-codex-lab/README.md)。仓库在该目录发生改动时运行主题测试。主题的部署说明适用于独立的 Ghost 项目，Vemo Studio 继续从 `site-dist` 获取博客产物。
+
+The standalone bilingual Ghost theme lives in [themes/vemo-codex-lab](themes/vemo-codex-lab/README.md). Changes there trigger a theme test. Its deployment instructions apply to a standalone Ghost project. Vemo Studio continues to use the blog artifact from `site-dist`.

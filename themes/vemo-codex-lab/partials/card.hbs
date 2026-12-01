@@ -1,0 +1,6 @@
+<article class="resource-card {{post_class}}" data-resource-card data-category="{{primary_tag.slug}}">
+<p class="resource-card-meta"><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="YYYY.MM.DD"}}</time>{{#if primary_tag}}<span> · {{primary_tag.name}}</span>{{/if}}</p>
+<h2 class="resource-card-title"><a class="resource-card-link" href="{{url}}">{{title}}</a></h2>
+{{#if custom_excerpt}}<p class="resource-card-excerpt">{{custom_excerpt}}</p>{{/if}}
+<div class="resource-card-links"><a href="{{url}}">{{#has tag="#en"}}Read the article{{else}}阅读全文{{/has}}</a>{{#if translation_url}}<a href="{{translation_url}}" hreflang="{{#has tag="#en"}}zh-CN{{else}}en{{/has}}">{{#has tag="#en"}}中文版{{else}}English version{{/has}}</a>{{/if}}</div>
+</article>

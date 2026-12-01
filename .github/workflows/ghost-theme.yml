@@ -1,0 +1,38 @@
+name: Test Vemo Ghost theme
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'themes/vemo-codex-lab/**'
+      - '.github/workflows/ghost-theme.yml'
+  pull_request:
+    paths:
+      - 'themes/vemo-codex-lab/**'
+      - '.github/workflows/ghost-theme.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: themes/vemo-codex-lab
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@0e279bb959325dab635dd2c09392533439d90093
+        with:
+          package_json_file: themes/vemo-codex-lab/package.json
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version: lts/*
+          cache: pnpm
+          cache-dependency-path: themes/vemo-codex-lab/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:ci

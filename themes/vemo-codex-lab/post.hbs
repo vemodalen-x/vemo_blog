@@ -1,0 +1,18 @@
+{{!< default}}
+{{#post}}
+<article class="article-shell {{post_class}}" {{#has tag="#en"}}lang="en"{{else}}lang="zh-CN"{{/has}}>
+<header class="article-header">
+<a class="article-breadcrumb" href="{{@site.url}}/{{#has tag="#en"}}en{{else}}zh{{/has}}/">{{#has tag="#en"}}All articles{{else}}全部文章{{/has}}</a>
+<h1>{{title}}</h1>
+{{#if custom_excerpt}}<p class="article-excerpt">{{custom_excerpt}}</p>{{/if}}
+<p class="article-byline">{{#foreach authors}}<a href="{{url}}">{{name}}</a>{{/foreach}}<span> · </span><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="YYYY.MM.DD"}}</time></p>
+</header>
+<div class="article-layout gh-container">
+<aside class="article-toc" data-toc hidden><details data-toc-details open><summary>{{#has tag="#en"}}Contents{{else}}目录{{/has}}</summary><nav aria-label="{{#has tag="#en"}}Table of contents{{else}}文章目录{{/has}}"><ol data-toc-list></ol></nav></details></aside>
+<div class="gh-content article-content" data-article-content>{{content}}</div>
+</div>
+<footer class="article-footer"><p>{{#has tag="#en"}}Questions or corrections?{{else}}发现错误，或想补充自己的经历？{{/has}} <a href="mailto:vemodalenx@gmail.com">{{#has tag="#en"}}Email Vemo{{else}}给我发邮件{{/has}}</a></p>
+<div id="article-subscribe">{{#if @site.members_enabled}}{{#has tag="#en"}}{{> "newsletter" language="en" newsletter=@custom.en_newsletter_name}}{{else}}{{> "newsletter" language="zh" newsletter=@custom.zh_newsletter_name}}{{/has}}{{/if}}</div>
+{{#if comments}}{{comments}}{{/if}}</footer>
+</article>
+{{/post}}

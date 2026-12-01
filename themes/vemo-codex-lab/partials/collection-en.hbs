@@ -1,0 +1,12 @@
+<div lang="en">
+<header class="collection-hero gh-container"><h1>Vemo’s notes</h1><p>I use Codex to write code and local models to organise my files. These are notes on what worked, what broke, and what I had to check myself.</p></header>
+<section class="resource-library gh-container" id="resources" data-resource-library>
+<div class="library-toolbar">
+<div class="filter-group" role="group" aria-label="Article categories"><button class="is-active" type="button" data-filter="all" aria-pressed="true" aria-controls="resources-list">All articles</button><button type="button" data-filter="workflows" aria-pressed="false" aria-controls="resources-list">Personal archives</button></div>
+<label class="resource-search"><span class="sr-only">Search articles on this page</span><input type="search" data-resource-search placeholder="Search this page"></label>
+</div>
+<p class="filter-summary" aria-live="polite" data-filter-summary></p>
+<div id="resources-list" class="resource-grid" data-resource-results>{{#foreach posts}}{{> "card"}}{{/foreach}}</div>
+<p class="no-results" data-no-results hidden>No matching articles. Try another search term.</p>
+<nav class="gh-pagination" aria-label="Article pagination">{{pagination}}</nav>
+</section></div>

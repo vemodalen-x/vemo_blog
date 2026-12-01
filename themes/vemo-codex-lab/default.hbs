@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="{{#is "post,page"}}{{#post}}{{#has tag="#en"}}en{{else}}zh-CN{{/has}}{{/post}}{{else}}{{@site.locale}}{{/is}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{asset "built/index.css"}}"><script src="{{asset "built/index.js"}}" defer></script>
+<title>{{meta_title}}</title>{{ghost_head}}
+</head>
+<body class="{{body_class}}">
+<a class="skip-link" href="#main-content">{{#match @site.locale "en"}}Skip to content{{else}}跳到正文{{/match}}</a>
+<div class="gh-viewport">
+<header id="gh-head" class="gh-head">
+<nav class="gh-head-inner gh-container" aria-label="{{#match @site.locale "en"}}Main navigation{{else}}网站导航{{/match}}">
+<div class="gh-head-brand">
+<a class="gh-head-logo" href="{{@site.url}}/">Vemo Studio</a>
+<button class="gh-burger" type="button" aria-label="{{#match @site.locale "en"}}Open menu{{else}}打开菜单{{/match}}" aria-controls="site-menu" aria-expanded="false"><span class="gh-burger-box"><span class="gh-burger-inner"></span></span></button>
+</div>
+<div id="site-menu" class="gh-head-menu">{{navigation}}</div>
+<div class="gh-head-actions"><a class="language-switch" href="{{@site.url}}{{#match @site.locale "en"}}/zh/{{else}}/en/{{/match}}" lang="{{#match @site.locale "en"}}zh-CN{{else}}en{{/match}}">{{#match @site.locale "en"}}中文{{else}}English{{/match}}</a></div>
+</nav></header>
+<main id="main-content" class="gh-main">{{{body}}}</main>
+<footer class="publication-footer gh-container" id="subscribe">
+<div><p>{{#match @site.locale "en"}}Email subscriptions and courses are not available yet.{{else}}邮件订阅与课程尚未开放。{{/match}}</p><p>&copy; {{date format="YYYY"}} Vemo Studio</p></div>
+<nav aria-label="{{#match @site.locale "en"}}Footer{{else}}页脚{{/match}}"><a href="mailto:vemodalenx@gmail.com">{{#match @site.locale "en"}}Contact Vemo{{else}}联系作者{{/match}}</a><a href="{{@site.url}}/rss/">RSS</a></nav>
+</footer>
+</div>{{ghost_foot}}
+</body></html>

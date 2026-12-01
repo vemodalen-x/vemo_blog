@@ -1,0 +1,16 @@
+{{!< default}}
+<section class="publication-intro gh-container">
+<h1>Vemo 的笔记</h1>
+<p>我用 Codex 写代码，也用本地模型整理自己的资料。这里写做过的项目：<br class="desktop-break">哪里管用，哪里需要人来检查。</p>
+</section>
+<div class="publication-grid gh-container">
+<section id="resources" class="publication-posts" aria-labelledby="recent-title">
+<h2 id="recent-title">最近的文章</h2>
+{{#get "posts" filter="tag:-hash-en" limit="5" include="tags,authors"}}{{#foreach posts}}{{> "card"}}{{else}}<p>文章正在整理中。</p>{{/foreach}}{{/get}}
+<a class="archive-link" href="{{@site.url}}/zh/">浏览全部文章</a>
+</section>
+<aside class="publication-aside">
+<section><h2>关于这里</h2><p>由 Vemo 撰写。文章免费阅读，文中涉及的文件清单和提示词可直接下载。</p><a href="{{@site.url}}/about/">关于作者</a></section>
+<section id="offers"><h2>联系</h2><p>咨询先通过邮件沟通，确认范围与报价后再决定。</p><a href="{{@site.url}}/consulting/">咨询说明</a></section>
+</aside>
+</div>
