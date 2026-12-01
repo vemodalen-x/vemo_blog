@@ -1,0 +1,302 @@
+"""Build the bilingual Vemo Journal as static HTML using the standard library."""
+
+import argparse
+import json
+import shutil
+from datetime import date
+from email.utils import formatdate
+from html import escape as e
+from pathlib import Path
+from xml.etree import ElementTree as XML
+
+ROOT = Path(__file__).resolve().parent
+DIST = ROOT / "dist"
+SITE = "https://vemodalen-x.github.io/vemo_blog"
+LOCALES = ("zh", "en")
+CONTENT = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
+POSTS = CONTENT["posts"]
+CATEGORIES = CONTENT["categories"]
+LABELS = {
+    "zh": {
+        "home": "首页", "articles": "文章", "about": "关于", "search": "搜索",
+        "search_input": "搜索标题、主题或文章内容", "close": "关闭", "menu": "菜单",
+        "empty": "没有找到相关文章。试试其他关键词。", "skip": "跳转到正文",
+        "intro_label": "AI 影像技术博客", "intro_html": '探索 <em>AI</em> 影像的制作方法',
+        "intro": "从提示词、关键帧到成片。记录生成式影像制作里可复用的方法。",
+        "featured": "精选文章", "read": "阅读文章", "latest": "最新文章", "all": "全部",
+        "back": "返回文章列表", "next": "继续阅读", "illustration": "AI 生成示意图",
+        "about_copy": [
+            "Vemo Journal 关注 AI 影像的制作方法。这里讨论怎样描述一个镜头、怎样维持画面连续性，以及怎样判断生成的片段能否用进剪辑。",
+            "文章以可复用的练习为主，涵盖图生视频工作流、提示词和画质评估。封面是为文章创作的 AI 生成示意图。"
+        ],
+    },
+    "en": {
+        "home": "Home", "articles": "Articles", "about": "About", "search": "Search",
+        "search_input": "Search titles, topics, or article text", "close": "Close", "menu": "Menu",
+        "empty": "No matching articles. Try a different keyword.", "skip": "Skip to content",
+        "intro_label": "AI IMAGING JOURNAL", "intro_html": 'How <em>AI</em> images move',
+        "intro": "From prompts and keyframes to the final cut. Practical methods for making generative imagery.",
+        "featured": "Featured article", "read": "Read article", "latest": "Latest articles", "all": "All",
+        "back": "All articles", "next": "Keep reading", "illustration": "AI-generated illustration",
+        "about_copy": [
+            "Vemo Journal covers practical techniques for making AI imagery. Explore how to describe a shot, maintain continuity, and decide whether a generated clip belongs in an edit.",
+            "Articles focus on repeatable exercises in image-to-video workflows, prompting, and quality review. The cover images are AI-generated illustrations made for the articles."
+        ],
+    },
+}
+
+
+def locale_path(lang, route=""):
+    return f"{'en/' if lang == 'en' else ''}{route}"
+
+
+def post_path(post):
+    return f"posts/{post['slug']}/"
+
+
+def published(post, lang):
+    day = date.fromisoformat(post["date"])
+    formatted = f"{day.year}年{day.month}月{day.day}日" if lang == "zh" else f"{day:%b} {day.day}, {day.year}"
+    return f'<time datetime="{e(post["date"])}">{formatted}</time>'
+
+
+def read_time(post, lang):
+    localized = post[lang]
+    words = " ".join([localized["description"]] + [" ".join(section) for section in localized["sections"]])
+    units = len(words) if lang == "zh" else len(words.split())
+    pace = 350 if lang == "zh" else 170
+    minutes = max(1, (units + pace - 1) // pace)
+    return f"{minutes} 分钟阅读" if lang == "zh" else f"{minutes} min read"
+
+
+def metadata(post, lang):
+    return f'{published(post, lang)}<span aria-hidden="true">·</span><span>{read_time(post, lang)}</span>'
+
+
+def brand(url):
+    return f'<a href="{e(url)}" class="brand" aria-label="Vemo Journal"><span class="brand-mark" aria-hidden="true">✦</span><span>Vemo<span class="brand-dot">.</span></span><span class="brand-journal">Journal</span></a>'
+
+
+def shell(lang, route, title, description, body, site, image=None):
+    labels = LABELS[lang]
+    here = locale_path(lang, route)
+    base = "../" * here.count("/")
+    home = base + locale_path(lang)
+    other_lang = "en" if lang == "zh" else "zh"
+    canonical = site + "/" + here
+    share_image = f'<meta property="og:image" content="{e(site)}/assets/{e(image)}">' if image else ""
+    current_home = ' aria-current="page"' if not route else ""
+    current_about = ' aria-current="page"' if route == "about/" else ""
+    page_title = f"{title} · Vemo Journal" if title else "Vemo Journal — " + labels["intro_label"]
+    return f"""<!DOCTYPE html>
+<html lang="{'zh-Hans' if lang == 'zh' else 'en'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8f3">
+<title>{e(page_title)}</title>
+<meta name="description" content="{e(description)}">
+<meta property="og:title" content="{e(page_title)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:type" content="{'article' if route.startswith('posts/') else 'website'}">
+<meta property="og:url" content="{e(canonical)}">
+{share_image}
+<link rel="canonical" href="{e(canonical)}">
+<link rel="alternate" hreflang="zh-Hans" href="{e(site)}/{e(locale_path('zh', route))}">
+<link rel="alternate" hreflang="en" href="{e(site)}/{e(locale_path('en', route))}">
+<link rel="alternate" hreflang="x-default" href="{e(site)}/{e(locale_path('zh', route))}">
+<link rel="alternate" type="application/rss+xml" title="Vemo Journal" href="{home}feed.xml">
+<link rel="icon" href="{base}assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="{base}assets/style.css">
+<script src="{base}assets/site.js" defer></script>
+</head>
+<body data-index="{home}search.json" data-home="{home or './'}">
+<a class="skip-link" href="#main">{labels['skip']}</a>
+<header class="topbar">
+  <div class="frame header-row">
+    {brand(home or './')}
+    <nav class="nav" aria-label="{labels['menu']}" id="navigation">
+      <a href="{home or './'}"{current_home}>{labels['home']}</a>
+      <a href="{home}#articles">{labels['articles']}</a>
+      <a href="{home}about/"{current_about}>{labels['about']}</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-button search-toggle" type="button" aria-label="{labels['search']}" title="{labels['search']} (Ctrl / ⌘ K)"><span class="magnifier" aria-hidden="true"></span></button>
+      <a class="language" href="{base + locale_path(other_lang, route) or './'}" lang="{'en' if other_lang == 'en' else 'zh-Hans'}"><span aria-hidden="true">◎</span>{'EN' if other_lang == 'en' else '中文'}</a>
+      <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="{labels['menu']}"><span aria-hidden="true">☰</span></button>
+    </div>
+  </div>
+</header>
+{body}
+<footer class="footer">
+  <div class="frame footer-row">
+    {brand(home or './')}
+    <span class="copyright">© {max(post['date'][:4] for post in POSTS)} Vemo Journal</span>
+    <div class="footer-links"><a href="{home}about/">{labels['about']}</a><a href="{home}feed.xml">RSS <span aria-hidden="true">↗</span></a></div>
+  </div>
+</footer>
+<dialog class="search-dialog" aria-labelledby="search-title" data-empty="{labels['empty']}">
+  <div class="search-head"><h2 id="search-title">{labels['search']}</h2><form method="dialog"><button class="icon-button" aria-label="{labels['close']}">×</button></form></div>
+  <label class="sr-only" for="search-query">{labels['search_input']}</label>
+  <input id="search-query" type="search" placeholder="{labels['search_input']}" autocomplete="off">
+  <p class="search-status" role="status" hidden></p>
+  <ul class="search-results"></ul>
+</dialog>
+</body>
+</html>
+"""
+
+
+def card(lang, post, base=""):
+    localized = post[lang]
+    category = post["category"]
+    return f"""
+    <article class="story-card" data-category="{category}">
+      <a class="story-link" href="{post_path(post)}">
+        <img src="{base}assets/{e(post['image'])}" alt="{e(localized['alt'])}" loading="lazy" decoding="async" width="960" height="640">
+        <div class="story-content">
+          <span class="category-tag {category}">{e(CATEGORIES[category][lang])}</span>
+          <h3>{e(localized['title'])}</h3>
+          <p>{e(localized['description'])}</p>
+          <div class="story-bottom"><div class="metadata">{metadata(post, lang)}</div><span class="story-arrow" aria-hidden="true">↗</span></div>
+        </div>
+      </a>
+    </article>"""
+
+
+def home_page(lang, site):
+    labels = LABELS[lang]
+    feature, *recent = POSTS
+    localized = feature[lang]
+    base = "../" if lang == "en" else ""
+    filters = "".join(f'<button type="button" data-filter="{key}" aria-pressed="{"true" if key == "all" else "false"}">{e(label)}</button>'
+                      for key, label in [("all", labels["all"]), *((key, value[lang]) for key, value in CATEGORIES.items())])
+    cards = "".join(card(lang, post, base) for post in recent)
+    body = f"""
+<main id="main" class="frame home">
+  <section class="intro" aria-labelledby="intro-title">
+    <p class="eyebrow"><span aria-hidden="true"></span>{labels['intro_label']}</p>
+    <h1 id="intro-title">{labels['intro_html']}</h1>
+    <p class="intro-copy">{labels['intro']}</p>
+  </section>
+  <section class="feature" aria-labelledby="feature-title">
+    <img class="feature-image" src="{base}assets/{e(feature['image'])}" alt="{e(localized['alt'])}" fetchpriority="high">
+    <div class="feature-content">
+      <p class="feature-tag"><span aria-hidden="true">✦</span>{labels['featured']}</p>
+      <h2 id="feature-title">{e(localized['title'])}</h2>
+      <p class="feature-description">{e(localized['description'])}</p>
+      <a class="read-button" href="{post_path(feature)}">{labels['read']}<span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section class="articles" id="articles" aria-labelledby="articles-title">
+    <div class="section-header">
+      <h2 id="articles-title">{labels['latest']}</h2>
+      <div class="filters" aria-label="{labels['articles']}">{filters}</div>
+    </div>
+    <div class="story-grid">{cards}</div>
+  </section>
+</main>"""
+    return shell(lang, "", "", labels["intro"], body, site, feature["image"])
+
+
+def article_page(lang, post, site):
+    labels = LABELS[lang]
+    localized = post[lang]
+    base = "../" * locale_path(lang, post_path(post)).count("/")
+    category = post["category"]
+    sections = "".join(f"<section><h2>{e(heading)}</h2><p>{e(text)}</p></section>" for heading, text in localized["sections"])
+    next_post = POSTS[(POSTS.index(post) + 1) % len(POSTS)]
+    body = f"""
+<main id="main" class="frame article">
+  <a class="back-link" href="../../#articles"><span aria-hidden="true">←</span> {labels['back']}</a>
+  <article>
+    <header class="article-header">
+      <span class="category-tag {category}">{e(CATEGORIES[category][lang])}</span>
+      <h1>{e(localized['title'])}</h1>
+      <p>{e(localized['description'])}</p>
+      <div class="metadata">{metadata(post, lang)}</div>
+    </header>
+    <figure class="article-cover">
+      <img src="{base}assets/{e(post['image'])}" alt="{e(localized['alt'])}" fetchpriority="high">
+      <figcaption>{labels['illustration']}</figcaption>
+    </figure>
+    <div class="prose">{sections}</div>
+  </article>
+  <aside class="next-post">
+    <a href="../{next_post['slug']}/"><span>{labels['next']}</span><strong>{e(next_post[lang]['title'])}</strong><span class="next-arrow" aria-hidden="true">↗</span></a>
+  </aside>
+</main>"""
+    return shell(lang, post_path(post), localized["title"], localized["description"], body, site, post["image"])
+
+
+def about_page(lang, site):
+    labels = LABELS[lang]
+    copy = "".join(f"<p>{e(paragraph)}</p>" for paragraph in labels["about_copy"])
+    body = f"""
+<main id="main" class="frame about">
+  <a class="back-link" href="../"><span aria-hidden="true">←</span> {labels['home']}</a>
+  <p class="eyebrow"><span aria-hidden="true"></span>Vemo Journal</p>
+  <h1>{labels['about']}</h1>
+  <div class="prose">{copy}</div>
+  <a class="read-button" href="../#articles">{labels['articles']}<span aria-hidden="true">↗</span></a>
+</main>"""
+    return shell(lang, "about/", labels["about"], labels["about_copy"][0], body, site)
+
+
+def write(path, content):
+    output = DIST / path
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(content, encoding="utf-8")
+
+
+def xml_text(root, tag, text):
+    XML.SubElement(root, tag).text = text
+
+
+def rss(lang, site):
+    root = XML.Element("rss", version="2.0")
+    channel = XML.SubElement(root, "channel")
+    xml_text(channel, "title", "Vemo Journal")
+    xml_text(channel, "link", f"{site}/{locale_path(lang)}")
+    xml_text(channel, "description", LABELS[lang]["intro"])
+    xml_text(channel, "language", "zh-CN" if lang == "zh" else "en")
+    for post in sorted(POSTS, key=lambda post: post["date"], reverse=True):
+        item = XML.SubElement(channel, "item")
+        url = f"{site}/{locale_path(lang, post_path(post))}"
+        xml_text(item, "title", post[lang]["title"])
+        xml_text(item, "link", url)
+        xml_text(item, "guid", url)
+        xml_text(item, "description", post[lang]["description"])
+        xml_text(item, "pubDate", formatdate((date.fromisoformat(post["date"]) - date(1970, 1, 1)).days * 86400, usegmt=True))
+    return XML.tostring(root, encoding="unicode", xml_declaration=True)
+
+
+def build(site):
+    shutil.copytree(ROOT / "assets", DIST / "assets", dirs_exist_ok=True)
+    write(".nojekyll", "")
+    sitemap = XML.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for lang in LOCALES:
+        write(locale_path(lang, "index.html"), home_page(lang, site))
+        write(locale_path(lang, "about/index.html"), about_page(lang, site))
+        write(locale_path(lang, "feed.xml"), rss(lang, site))
+        search_index = []
+        for post in POSTS:
+            write(locale_path(lang, post_path(post) + "index.html"), article_page(lang, post, site))
+            localized = post[lang]
+            search_index.append({
+                "path": post_path(post),
+                "title": localized["title"],
+                "description": localized["description"],
+                "category": CATEGORIES[post["category"]][lang],
+                "text": " ".join(" ".join(section) for section in localized["sections"]),
+            })
+        write(locale_path(lang, "search.json"), json.dumps(search_index, ensure_ascii=False))
+        for route in ["", "about/", *(post_path(post) for post in POSTS)]:
+            xml_text(XML.SubElement(sitemap, "url"), "loc", f"{site}/{locale_path(lang, route)}")
+    write("sitemap.xml", XML.tostring(sitemap, encoding="unicode", xml_declaration=True))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--site-url", default=SITE, help="URL used for canonical links, RSS, and the sitemap")
+    build(parser.parse_args().site_url.rstrip("/"))

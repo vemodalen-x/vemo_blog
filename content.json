@@ -1,0 +1,113 @@
+{
+  "categories": {
+    "workflow": {"zh": "工作流", "en": "Workflow"},
+    "prompt": {"zh": "提示词", "en": "Prompting"},
+    "quality": {"zh": "画质评估", "en": "Quality"}
+  },
+  "posts": [
+    {
+      "slug": "from-frame-to-shot",
+      "category": "workflow",
+      "date": "2026-12-01",
+      "image": "portal.webp",
+      "zh": {
+        "title": "从单帧到镜头",
+        "description": "先用关键帧确定画面，再把运动拆成可控的部分。用一个短镜头建立可复用的图生视频流程。",
+        "alt": "黑色岩原上悬浮着一座发出浅绿色光芒的矩形门",
+        "sections": [
+          ["先确定关键帧", "挑一个四到六秒的镜头，并写下观众在结尾应该注意到什么。以封面的发光门为例，可以把目标定为“随着镜头靠近，观众发现水中先出现反光”。先把门的位置、地平线、光源方向和反光范围定在关键帧里。检查它们之间的关系，再进入视频生成。"],
+          ["给摄影机和场景各分配一个动作", "第一轮只测试缓慢前推，让门保持静止，薄雾横向移动。生成结果如果把前推做成了变焦，可以检查前景石块与远处门框的相对位移。前推通常会改变这种视差，单纯变焦不会。先确定摄影机运动，再加入雾量变化或光线脉动。"],
+          ["用同一套方法选片", "把候选片段按自然速度看一遍，然后检查起始帧、中间帧和结束帧。留意门框是否扭曲、反光是否跳变、地平线是否意外漂移。记录参考图、模型版本、时长、比例和提示词。在工具支持的情况下也记录种子。把明显改善结果的那一次改动写进下一轮的生成记录。"]
+        ]
+      },
+      "en": {
+        "title": "From a Still to a Shot",
+        "description": "Set the composition with a keyframe, then break motion into parts you can control. Build a repeatable image-to-video workflow around one short shot.",
+        "alt": "A pale green rectangular portal floats above a dark field of volcanic rock",
+        "sections": [
+          ["Set your keyframe first", "Pick a four- to six-second shot and write down what the viewer should notice at the end. For the glowing portal on the cover, you might want the viewer to discover its reflection as the camera approaches. Set the portal’s position, horizon, light direction, and reflection in the still. Check that they make sense together before generating motion."],
+          ["Give the camera and the scene one move each", "Start with a slow push-in. Keep the portal anchored and have the fog drift across the frame. If the result looks like a zoom, check how foreground rocks shift relative to the portal. A push-in usually changes that parallax. A zoom alone keeps those spatial relationships fixed. Settle the camera move before adding changes in fog density or light."],
+          ["Review candidates the same way", "Watch each clip at playback speed, then inspect its first, middle, and last frames. Look for warped edges, jumps in the reflection, or a drifting horizon. Log the reference image, model version, duration, aspect ratio, and prompt. Record the seed when the tool exposes it. Use the one change that visibly improved the shot as the starting point for the next pass."]
+        ]
+      }
+    },
+    {
+      "slug": "consistency-between-shots",
+      "category": "workflow",
+      "date": "2026-12-01",
+      "image": "astronaut.webp",
+      "zh": {
+        "title": "让相邻镜头保持一致",
+        "description": "给角色、光线和空间建立参考，再用两镜头剪辑找出连续性问题。",
+        "alt": "一名身穿橙色宇航服的人站在深蓝色走廊中",
+        "sections": [
+          ["挑出必须一致的特征", "为角色选一张清楚的参考图，列出在不同景别下仍能辨认的特征。比如橙色宇航服、哑光头盔和肩部的浅色接缝。画面构图可以随镜头变化，这些特征则需要保留。工具支持角色或图像参考时，尽量沿用同一组参考素材。"],
+          ["画一张简单的机位图", "在平面图上标出角色的移动方向、走廊出口和主光的位置。先生成远景，再生成同一侧的中景，保留出口与光源的相对位置。检查剪辑点前后，角色进出画面的方向是否连贯。"],
+          ["带着剪辑点检查结果", "把两个镜头直接拼接，在正常播放速度下查看切换。再抽取切换前后两帧并排比较服装、光向和视线。一次修一个最显眼的问题。参考素材、关键帧和镜头描述逐一调整，便于判断哪项改动有效。"]
+        ]
+      },
+      "en": {
+        "title": "Keeping Shots Consistent",
+        "description": "Set references for your character, lighting, and space, then look for continuity breaks in a two-shot edit.",
+        "alt": "An astronaut in an orange suit stands in a deep blue corridor",
+        "sections": [
+          ["Identify what needs to stay consistent", "Choose one clear character reference and list details that should remain recognizable at different shot sizes. Think of an orange spacesuit, a matte helmet, and a pale shoulder seam. The composition can change between shots. Carry those features forward and reuse the same reference assets where your tool supports character or image references."],
+          ["Sketch the camera positions", "Draw the direction of movement, the corridor exit, and the key light on a simple floor plan. Generate a wide shot, then a medium shot from the same side, preserving the relationship between the exit and the light. At the cut, check that the character’s direction of travel still reads clearly."],
+          ["Review against the cut", "Put the two shots together and watch the cut at full speed. Then compare the frames on either side for changes in wardrobe, lighting direction, and eyeline. Fix the most noticeable issue first. Change the reference, keyframe, or shot description one at a time so you can tell what helped."]
+        ]
+      }
+    },
+    {
+      "slug": "write-a-shot-prompt",
+      "category": "prompt",
+      "date": "2026-12-01",
+      "image": "cube.webp",
+      "zh": {
+        "title": "像写分镜一样写提示词",
+        "description": "把景别、光源和运动写成可检查的指令，减少反复试词的成本。",
+        "alt": "昏暗实验室内，一只半透明立方体发出紫蓝色光束",
+        "sections": [
+          ["先写摄像机能拍到什么", "从主体的位置和景别写起，再补光源和运动。例如：“固定中景。磨砂立方体停在实验台中央。一束蓝光穿过上方薄雾，背景里的琥珀色指示灯保持常亮。”这四项可以逐个在生成结果中核对。"],
+          ["把抽象的风格词变成画面", "想要悬疑感，可以指定边缘光、暗部留白或延迟显露主体。想突出材料，可以描述边缘反射和细小刮痕。先挑最能支持镜头目标的一两项，留出空间测试它们的效果。"],
+          ["每轮只调整一项", "保留参考图和其他设置，把“固定中景”改成“缓慢向前推进的中景”，再比较画幅变化和前后景相对位移。如果工具无法锁定种子，多看几条候选，避免把随机差异误判成某个词的效果。"]
+        ]
+      },
+      "en": {
+        "title": "Write Prompts Like a Shot List",
+        "description": "Specify framing, light, and motion in terms you can check on screen, so each test tells you something.",
+        "alt": "A translucent cube sends a violet-blue beam through a dim laboratory",
+        "sections": [
+          ["Start with what the camera can see", "Describe the subject’s position and shot size, then add lighting and motion. For example: “Locked medium shot. A frosted cube sits at the center of the lab bench. A blue beam passes through a thin layer of fog. Amber indicators in the background stay lit.” Each instruction gives you something to check in the result."],
+          ["Translate style into visible choices", "For suspense, try a rim light, negative space in the shadows, or a delayed reveal. To emphasize a surface, describe reflections along its edges and fine scratches. Choose one or two details that serve the shot and leave enough room to evaluate them."],
+          ["Change one thing per pass", "Keep the reference image and settings fixed, then replace “locked medium shot” with “medium shot with a slow push-in.” Compare how the frame and the relationship between foreground and background change. If the tool can’t lock a seed, sample several clips so you don’t mistake random variation for an effect of the wording."]
+        ]
+      }
+    },
+    {
+      "slug": "review-video-quality",
+      "category": "quality",
+      "date": "2026-12-01",
+      "image": "canyon.webp",
+      "zh": {
+        "title": "怎样评估一段 AI 视频",
+        "description": "从时间稳定性、运动表现和交付条件三个角度检查片段。",
+        "alt": "一道阳光照进橘红色峡谷，谷底站着一个人",
+        "sections": [
+          ["先按正常速度看", "完整播放一遍，记下让你分神的时刻。重点观察不该变化的细节，比如峡谷岩壁的纹路、衣服边缘和地面阴影。慢放能帮助定位问题，是否需要修复则可以结合正常速度和最终观看尺寸判断。"],
+          ["把运动问题分开记录", "记录问题发生在哪个时间点、出现在哪个物体上。例如“第 2 秒，人物右手轮廓突然变化”会比“运动不自然”更便于复查。检查主体、摄影机和背景各自的运动，再判断需要调整提示词、参考帧还是剪辑点。"],
+          ["按实际交付尺寸复看", "先按最终宽高比裁切，再检查主体是否出框、暗部有没有压缩色带、细节是否出现闪烁。给每一条候选标记可用的时间段。对于只在开头或结尾出现的缺陷，可以先试着缩短镜头，再决定是否重做。"]
+        ]
+      },
+      "en": {
+        "title": "How to Review AI Video Quality",
+        "description": "Review a clip for temporal stability, motion, and the conditions under which it will actually be viewed.",
+        "alt": "A person stands at the bottom of an orange slot canyon beneath a shaft of light",
+        "sections": [
+          ["Watch at playback speed first", "Play the whole clip and note what distracts you. Pay attention to details that should stay stable, such as canyon textures, clothing edges, and ground shadows. Slow motion can help locate a defect. Judge whether it needs fixing at the actual playback speed and viewing size."],
+          ["Describe motion defects precisely", "Log the timestamp and the affected object. “At two seconds, the outline of the subject’s right hand changes abruptly” gives you a more useful reference than “the movement feels off.” Review subject, camera, and background movement separately before changing the prompt, reference frames, or edit."],
+          ["Review in the delivery format", "Crop to the final aspect ratio and check for subjects falling out of frame, compression banding in the shadows, and flickering fine detail. Mark the usable range of each candidate. If a defect only appears at the start or end, try trimming the shot before generating it again."]
+        ]
+      }
+    }
+  ]
+}
