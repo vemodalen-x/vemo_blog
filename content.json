@@ -1,5 +1,5 @@
 {
-  "newsletter_url": "",
+  "newsletter_url": "https://buttondown.com/junxian/",
   "categories": {
     "workflow": {"zh": "工作流", "en": "Workflow"},
     "prompt": {"zh": "提示词", "en": "Prompting"},
