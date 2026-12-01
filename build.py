@@ -79,7 +79,7 @@ def metadata(post, lang):
 
 
 def brand(url):
-    return f'<a href="{e(url)}" class="brand" aria-label="Vemo Journal"><span class="brand-mark" aria-hidden="true">✦</span><span>Vemo<span class="brand-dot">.</span></span><span class="brand-journal">Journal</span></a>'
+    return f'<a href="{e(url)}" class="brand" aria-label="Vemo Journal"><span>Vemo Studio</span><span class="brand-journal">Journal</span></a>'
 
 
 def newsletter(lang):
@@ -112,7 +112,7 @@ def shell(lang, route, title, description, body, site, image=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f8f3">
+<meta name="theme-color" content="#ffffff">
 <title>{e(page_title)}</title>
 <meta name="description" content="{e(description)}">
 <meta property="og:title" content="{e(page_title)}">
@@ -202,7 +202,7 @@ def home_page(lang, site):
   <section class="feature" aria-labelledby="feature-title">
     <img class="feature-image" src="{base}assets/{e(feature['image'])}" alt="{e(localized['alt'])}" fetchpriority="high">
     <div class="feature-content">
-      <p class="feature-tag"><span aria-hidden="true">✦</span>{labels['featured']}</p>
+      <p class="feature-tag">{labels['featured']}</p>
       <h2 id="feature-title">{e(localized['title'])}</h2>
       <p class="feature-description">{e(localized['description'])}</p>
       <a class="read-button" href="{post_path(feature)}">{labels['read']}<span aria-hidden="true">↗</span></a>
