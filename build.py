@@ -11,7 +11,7 @@ from xml.etree import ElementTree as XML
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
-SITE = "https://vemodalen-x.github.io/vemo_blog"
+SITE = "https://vemostudio.vemodalen.chatgpt.site/blog"
 LOCALES = ("zh", "en")
 CONTENT = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
 POSTS = CONTENT["posts"]
