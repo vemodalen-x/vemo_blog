@@ -241,6 +241,75 @@ def home_page(lang, site):
     return shell(lang, "", "", labels["intro"], body, site, feature["image"])
 
 
+MATCH_CUT = {
+    "zh": {
+        "title": "20 秒剪辑盲测",
+        "instructions": "A、B 都会先播放同一个前镜头。各看一遍，再选哪条接得更自然。",
+        "reference": "前镜头",
+        "play": "播放前镜头 +",
+        "vote": "哪条接得更自然？",
+        "tie": "差不多",
+        "recorded": "已计入你的匿名选择",
+        "unavailable": "投票暂时无法提交。可以重试，也可以直接查看拆解。",
+        "privacy": "投票会保存匿名浏览器标识、选项和推广来源。",
+        "reveal": "查看剪辑拆解",
+        "rationale": "如果目标是延续同一方向的运动，B 更符合设定。A 在约 3 秒的切点后反向，B 延续前镜头的位移方向。A 在需要制造顿挫或回望时也可以成立。",
+        "counts": "匿名投票",
+        "no_script": "播放演示和投票需要 JavaScript。下方可以直接阅读拆解。",
+    },
+    "en": {
+        "title": "A 20-second edit test",
+        "instructions": "Both versions start with the same shot. Watch A and B, then choose the smoother cut.",
+        "reference": "Lead-in shot",
+        "play": "Play lead-in +",
+        "vote": "Which cut feels more natural?",
+        "tie": "About the same",
+        "recorded": "Your anonymous vote was counted",
+        "unavailable": "Voting is temporarily unavailable. Try again or open the breakdown.",
+        "privacy": "Voting stores an anonymous browser identifier, your choice, and the referral channel.",
+        "reveal": "See the edit breakdown",
+        "rationale": "B fits the brief if the goal is to keep the motion going in the same direction. Around the three-second cut, A reverses direction and B continues the lead-in motion. A can work if the edit calls for a jolt or a look back.",
+        "counts": "Anonymous votes",
+        "no_script": "Playback and voting require JavaScript. The written breakdown is available below.",
+    },
+}
+
+
+def match_cut(lang, post, base):
+    labels = MATCH_CUT[lang]
+    return f"""
+<section class="match-cut" data-match-cut data-reference="{e(labels['reference'])}"
+    data-recorded="{e(labels['recorded'])}" data-unavailable="{e(labels['unavailable'])}"
+    data-counts="{e(labels['counts'])}" data-tie="{e(labels['tie'])}"
+    aria-labelledby="match-cut-title">
+  <h2 id="match-cut-title">{e(labels['title'])}</h2>
+  <p>{e(labels['instructions'])}</p>
+  <div class="match-cut-stage">
+    <img src="{base}assets/{e(post['image'])}" alt="{e(post[lang]['alt'])}" fetchpriority="high">
+    <span data-stage-label>{e(labels['reference'])}</span>
+  </div>
+  <div class="match-cut-controls" data-match-cut-controls hidden>
+    <button type="button" data-play="A">{e(labels['play'])} A</button>
+    <button type="button" data-play="B">{e(labels['play'])} B</button>
+  </div>
+  <fieldset data-match-cut-voting hidden>
+    <legend>{e(labels['vote'])}</legend>
+    <div class="match-cut-controls">
+      <button type="button" data-vote="a">A</button>
+      <button type="button" data-vote="b">B</button>
+      <button type="button" data-vote="tie">{e(labels['tie'])}</button>
+    </div>
+    <p class="match-cut-privacy">{e(labels['privacy'])}</p>
+  </fieldset>
+  <p data-vote-status role="status"></p>
+  <noscript><p>{e(labels['no_script'])}</p></noscript>
+  <details class="match-cut-answer">
+    <summary>{e(labels['reveal'])}</summary>
+    <p>{e(labels['rationale'])}</p>
+  </details>
+</section>
+<script src="{base}assets/match-cut.js" defer></script>"""
+
 def article_page(lang, post, site):
     labels = LABELS[lang]
     localized = post[lang]
@@ -249,6 +318,11 @@ def article_page(lang, post, site):
     sections = "".join(f"<section><h2>{e(heading)}</h2><p>{e(text)}</p></section>" for heading, text in localized["sections"])
     next_post = POSTS[(POSTS.index(post) + 1) % len(POSTS)]
     diagram = shot_timeline(localized["timeline"], base, post["image"]) if "timeline" in localized else ""
+    cover = match_cut(lang, post, base) if post.get("interactive") == "match-cut" else f"""
+    <figure class="article-cover">
+      <img src="{base}assets/{e(post['image'])}" alt="{e(localized['alt'])}" fetchpriority="high">
+      <figcaption>{labels['illustration']}</figcaption>
+    </figure>"""
     body = f"""
 <main id="main" class="frame article">
   <a class="back-link" href="../../#articles"><span aria-hidden="true">←</span> {labels['back']}</a>
@@ -259,10 +333,7 @@ def article_page(lang, post, site):
       <p>{e(localized['description'])}</p>
       <div class="metadata">{metadata(post, lang)}</div>
     </header>
-    <figure class="article-cover">
-      <img src="{base}assets/{e(post['image'])}" alt="{e(localized['alt'])}" fetchpriority="high">
-      <figcaption>{labels['illustration']}</figcaption>
-    </figure>
+    {cover}
     {diagram}
     <div class="prose">{sections}</div>
   </article>

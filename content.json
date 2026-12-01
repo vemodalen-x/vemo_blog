@@ -7,6 +7,37 @@
   },
   "posts": [
     {
+      "slug": "can-an-ai-agent-pick-the-next-shot",
+      "category": "quality",
+      "date": "2026-12-01",
+      "image": "portal.webp",
+      "interactive": "match-cut",
+      "zh": {
+        "title": "AI Agent 能替我挑片吗？先做一道剪辑盲测",
+        "description": "同一个开头，两种剪法。先投票，再看切点发生了什么，以及我会怎样测试 Agent 的选片判断。",
+        "alt": "黑色岩原上有一座浅绿色发光门，前景是积水与岩石",
+        "sections": [
+          ["我想交给 Agent 的是初筛", "假设做一个四秒的前推镜头，生成工具给了我六条变体。每条单独看都说得通，但我需要知道哪条能接住上一镜。初筛值得自动化的地方，是它能把我带到具体的切点，并告诉我应该复核什么。只给一个好看程度的分数，对剪辑决定帮助有限。"],
+          ["这道题只改一个变量", "上面的 A、B 来自同一张插画。我用二维位移模拟两段拼接，让主体、光线与构图保持一致，只改变切点后的运动方向。这是可控演示。正式测试会用真实的生成视频候选，另外处理视差、反光和主体漂移。"],
+          ["怎么判断多一步检查有没有用", "我会用同一个视觉模型看同一批短片。第一轮直接排名，第二轮先检查主体位置、运动方向、光线和反光，并附上片段与时间点，再排名。给两轮相同的素材、上下文和预算，随机打乱候选顺序。请几位剪辑或摄影同好独立选片，先记录他们在哪里有分歧。"],
+          ["我会记录三件事", "第一，模型能否把更多人愿意采用的镜头排到前面。第二，按它给出的时间点回看，能否找到所说的问题。第三，复核之后是否真的节省时间。例如模型指出 3.2 秒处水面反光跳变，应该能从候选镜头里定位到该变化。这里先公开盲测，模型对照和节省时间的数据会在跑完后补上。"],
+          ["想听听你的判断", "你选 A 还是 B？哪一帧让你做了决定？如果你本来就喜欢 A 的那下顿挫，也欢迎说说你希望它服务什么叙事意图。"]
+        ]
+      },
+      "en": {
+        "title": "Can an AI agent pick the next shot? Try the edit test",
+        "description": "Same opening shot, two edits. Vote first, then look at the cut and see how I plan to test the agent’s judgment.",
+        "alt": "A pale green portal sits on a dark rocky plain with water in the foreground",
+        "sections": [
+          ["The part I want to delegate", "Say I generate six versions of a four-second push-in. Each can look convincing on its own. I still need one that cuts with the previous shot. An agent could help with the first pass by directing me to the edit point and telling me what to review. An overall beauty score would give me little to work with."],
+          ["The demo changes one variable", "Both edits use the same illustration. I animated a two-dimensional pan and kept the subject, light and composition consistent across the cut. The direction after the cut is the variable. The full test will use generated video candidates with separate cases for parallax, reflections and subject drift."],
+          ["Does a checklist improve the choice?", "I’ll show the same clips to the same vision model twice. In one pass it ranks candidates directly. In the other it checks subject position, motion, light and reflections, then ranks the candidates and cites the clip and timecode for its evidence. Both passes get the same inputs, context and budget. I’ll shuffle the candidate order and collect independent choices from photographers or editors before looking at where they disagree."],
+          ["What I’ll measure", "I’ll record whether the model ranks the edit reviewers would use, whether its evidence holds up at the cited timecode, and how long the final review takes. For example, if it flags a jump in a reflection at 3.2 seconds, a reviewer should be able to find that change. The blind test is open now. Model comparisons and review times will follow after the experiment runs."],
+          ["What made the cut for you?", "A or B? Which frame decided it for you? If you prefer the jolt in A, what would you use it to say?"]
+        ]
+      }
+    },
+    {
       "slug": "from-frame-to-shot",
       "category": "workflow",
       "date": "2026-12-01",
