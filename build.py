@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 import shutil
 from datetime import date
 from email.utils import formatdate
@@ -19,6 +20,7 @@ CONTENT = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
 POSTS = CONTENT["posts"]
 CATEGORIES = CONTENT["categories"]
 NEWSLETTER_URL = os.getenv("VEMO_NEWSLETTER_URL") or CONTENT.get("newsletter_url", "")
+SOURCE_URL = "https://github.com/vemodalen-x/vemo_blog"
 LABELS = {
     "zh": {
         "home": "首页", "articles": "文章", "about": "关于", "search": "搜索",
@@ -28,7 +30,8 @@ LABELS = {
         "intro": "从提示词、关键帧到成片。记录生成式影像制作里可复用的方法。",
         "featured": "精选文章", "read": "阅读文章", "latest": "最新文章", "all": "全部",
         "back": "返回文章列表", "next": "继续阅读", "illustration": "AI 生成示意图",
-        "newsletter": ["订阅 Vemo Journal", "留下邮箱，接收新文章通知。订阅与退订由邮件服务处理。", "前往邮件订阅"],
+        "newsletter": ["订阅 Vemo Journal", "通过 Buttondown 订阅 Vemo 的文章。可随时退订。", "订阅", "邮箱地址", "打开订阅页面"],
+        "studio": "返回工作室",
         "about_copy": [
             "Vemo Journal 关注 AI 影像的制作方法。这里讨论怎样描述一个镜头、怎样维持画面连续性，以及怎样判断生成的片段能否用进剪辑。",
             "文章以可复用的练习为主，涵盖图生视频工作流、提示词和画质评估。封面是为文章创作的 AI 生成示意图。"
@@ -42,7 +45,8 @@ LABELS = {
         "intro": "From prompts and keyframes to the final cut. Practical methods for making generative imagery.",
         "featured": "Featured article", "read": "Read article", "latest": "Latest articles", "all": "All",
         "back": "All articles", "next": "Keep reading", "illustration": "AI-generated illustration",
-        "newsletter": ["Subscribe to Vemo Journal", "Sign up for new article alerts. The newsletter service handles subscriptions and unsubscribes.", "Sign up by email"],
+        "newsletter": ["Subscribe to Vemo Journal", "Get Vemo’s articles by email through Buttondown. Unsubscribe anytime.", "Subscribe", "Email address", "Open signup page"],
+        "studio": "Back to Studio",
         "about_copy": [
             "Vemo Journal covers practical techniques for making AI imagery. Explore how to describe a shot, maintain continuity, and decide whether a generated clip belongs in an edit.",
             "Articles focus on repeatable exercises in image-to-video workflows, prompting, and quality review. The cover images are AI-generated illustrations made for the articles."
@@ -85,14 +89,29 @@ def brand(url):
 def newsletter(lang):
     if not NEWSLETTER_URL:
         return ""
-    title, description, action = LABELS[lang]["newsletter"]
+    title, description, action, email_label, signup_label = LABELS[lang]["newsletter"]
+    signup = urlsplit(NEWSLETTER_URL)
+    username = signup.path.strip("/")
+    if signup.hostname == "buttondown.com" and re.fullmatch(r"[A-Za-z0-9_-]+", username):
+        controls = f"""<div class="newsletter-controls">
+    <form action="https://buttondown.com/api/emails/embed-subscribe/{e(username)}" method="post">
+      <label for="newsletter-email" class="sr-only">{e(email_label)}</label>
+      <input id="newsletter-email" type="email" name="email" autocomplete="email" placeholder="{e(email_label)}" required>
+      <input type="hidden" name="embed" value="1">
+      <button class="read-button" type="submit">{e(action)}</button>
+    </form>
+    <a href="{e(NEWSLETTER_URL)}">{e(signup_label)}</a>
+  </div>"""
+    else:
+        description = "留下邮箱，接收 Vemo 的文章。" if lang == "zh" else "Get Vemo’s articles by email."
+        controls = f'<a class="read-button" href="{e(NEWSLETTER_URL)}">{e(signup_label)}</a>'
     return f"""
-<section class="frame newsletter" aria-labelledby="newsletter-title">
+<section class="frame newsletter" id="subscribe" aria-labelledby="newsletter-title">
   <div>
     <h2 id="newsletter-title">{e(title)}</h2>
     <p>{e(description)}</p>
   </div>
-  <a class="read-button" href="{e(NEWSLETTER_URL)}">{e(action)}<span aria-hidden="true">↗</span></a>
+  {controls}
 </section>"""
 
 
@@ -106,6 +125,7 @@ def shell(lang, route, title, description, body, site, image=None):
     share_image = f'<meta property="og:image" content="{e(site)}/assets/{e(image)}">' if image else ""
     current_home = ' aria-current="page"' if not route else ""
     current_about = ' aria-current="page"' if route == "about/" else ""
+    studio_home = urlsplit(site)._replace(path="/en/" if lang == "en" else "/", query="", fragment="").geturl()
     page_title = f"{title} · Vemo Journal" if title else "Vemo Journal — " + labels["intro_label"]
     return f"""<!DOCTYPE html>
 <html lang="{'zh-Hans' if lang == 'zh' else 'en'}">
@@ -138,6 +158,7 @@ def shell(lang, route, title, description, body, site, image=None):
       <a href="{home or './'}"{current_home}>{labels['home']}</a>
       <a href="{home}#articles">{labels['articles']}</a>
       <a href="{home}about/"{current_about}>{labels['about']}</a>
+      <a href="{e(studio_home)}">{labels['studio']}</a>
     </nav>
     <div class="header-tools">
       <button class="icon-button search-toggle" type="button" aria-label="{labels['search']}" title="{labels['search']} (Ctrl / ⌘ K)"><span class="magnifier" aria-hidden="true"></span></button>
@@ -152,7 +173,7 @@ def shell(lang, route, title, description, body, site, image=None):
   <div class="frame footer-row">
     {brand(home or './')}
     <span class="copyright">© {max(post['date'][:4] for post in POSTS)} Vemo Journal</span>
-    <div class="footer-links"><a href="{home}about/">{labels['about']}</a><a href="{home}feed.xml">RSS <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-links"><a href="{home}feed.xml">RSS</a><a href="{SOURCE_URL}">GitHub</a></div>
   </div>
 </footer>
 <dialog class="search-dialog" aria-labelledby="search-title" data-empty="{labels['empty']}">
@@ -316,7 +337,9 @@ def build(site):
         signup = urlsplit(NEWSLETTER_URL)
         if signup.scheme != "https" or not signup.hostname or signup.username is not None:
             raise ValueError("The newsletter signup URL must be a public HTTPS address.")
-    shutil.copytree(ROOT / "assets", DIST / "assets", dirs_exist_ok=True)
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    shutil.copytree(ROOT / "assets", DIST / "assets")
     write(".nojekyll", "")
     sitemap = XML.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for lang in LOCALES:

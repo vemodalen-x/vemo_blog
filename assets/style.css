@@ -133,6 +133,11 @@ img { display: block; max-width: 100%; }
 .newsletter h2 { margin: 0 0 6px; font: 500 clamp(1.25rem, 3vw, 1.8rem)/1.2 var(--serif); letter-spacing: -.02em; }
 .newsletter p { margin: 0; line-height: 1.6; color: var(--muted); font-size: 14px; }
 .newsletter .read-button { flex-shrink: 0; }
+.newsletter-controls { display: grid; gap: 8px; }
+.newsletter-controls form { display: flex; flex-wrap: wrap; gap: 8px; }
+.newsletter-controls input { width: min(100%, 15rem); min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--text); font: inherit; }
+.newsletter-controls button { min-height: 44px; font: inherit; cursor: pointer; }
+.newsletter-controls > a { color: var(--muted); font-size: .875rem; text-underline-offset: 3px; }
 
 .footer { border-top: 1px solid var(--line); }
 .footer-row { min-height: 86px; display: flex; flex-wrap: wrap; align-items: center; gap: 15px 22px; padding-block: 16px; }
