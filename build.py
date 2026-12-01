@@ -2,11 +2,13 @@
 
 import argparse
 import json
+import os
 import shutil
 from datetime import date
 from email.utils import formatdate
 from html import escape as e
 from pathlib import Path
+from urllib.parse import urlsplit
 from xml.etree import ElementTree as XML
 
 ROOT = Path(__file__).resolve().parent
@@ -16,6 +18,7 @@ LOCALES = ("zh", "en")
 CONTENT = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
 POSTS = CONTENT["posts"]
 CATEGORIES = CONTENT["categories"]
+NEWSLETTER_URL = os.getenv("VEMO_NEWSLETTER_URL") or CONTENT.get("newsletter_url", "")
 LABELS = {
     "zh": {
         "home": "首页", "articles": "文章", "about": "关于", "search": "搜索",
@@ -25,6 +28,7 @@ LABELS = {
         "intro": "从提示词、关键帧到成片。记录生成式影像制作里可复用的方法。",
         "featured": "精选文章", "read": "阅读文章", "latest": "最新文章", "all": "全部",
         "back": "返回文章列表", "next": "继续阅读", "illustration": "AI 生成示意图",
+        "newsletter": ["订阅 Vemo Journal", "留下邮箱，接收新文章通知。订阅与退订由邮件服务处理。", "前往邮件订阅"],
         "about_copy": [
             "Vemo Journal 关注 AI 影像的制作方法。这里讨论怎样描述一个镜头、怎样维持画面连续性，以及怎样判断生成的片段能否用进剪辑。",
             "文章以可复用的练习为主，涵盖图生视频工作流、提示词和画质评估。封面是为文章创作的 AI 生成示意图。"
@@ -38,6 +42,7 @@ LABELS = {
         "intro": "From prompts and keyframes to the final cut. Practical methods for making generative imagery.",
         "featured": "Featured article", "read": "Read article", "latest": "Latest articles", "all": "All",
         "back": "All articles", "next": "Keep reading", "illustration": "AI-generated illustration",
+        "newsletter": ["Subscribe to Vemo Journal", "Sign up for new article alerts. The newsletter service handles subscriptions and unsubscribes.", "Sign up by email"],
         "about_copy": [
             "Vemo Journal covers practical techniques for making AI imagery. Explore how to describe a shot, maintain continuity, and decide whether a generated clip belongs in an edit.",
             "Articles focus on repeatable exercises in image-to-video workflows, prompting, and quality review. The cover images are AI-generated illustrations made for the articles."
@@ -75,6 +80,20 @@ def metadata(post, lang):
 
 def brand(url):
     return f'<a href="{e(url)}" class="brand" aria-label="Vemo Journal"><span class="brand-mark" aria-hidden="true">✦</span><span>Vemo<span class="brand-dot">.</span></span><span class="brand-journal">Journal</span></a>'
+
+
+def newsletter(lang):
+    if not NEWSLETTER_URL:
+        return ""
+    title, description, action = LABELS[lang]["newsletter"]
+    return f"""
+<section class="frame newsletter" aria-labelledby="newsletter-title">
+  <div>
+    <h2 id="newsletter-title">{e(title)}</h2>
+    <p>{e(description)}</p>
+  </div>
+  <a class="read-button" href="{e(NEWSLETTER_URL)}">{e(action)}<span aria-hidden="true">↗</span></a>
+</section>"""
 
 
 def shell(lang, route, title, description, body, site, image=None):
@@ -128,6 +147,7 @@ def shell(lang, route, title, description, body, site, image=None):
   </div>
 </header>
 {body}
+{newsletter(lang)}
 <footer class="footer">
   <div class="frame footer-row">
     {brand(home or './')}
@@ -186,6 +206,7 @@ def home_page(lang, site):
       <h2 id="feature-title">{e(localized['title'])}</h2>
       <p class="feature-description">{e(localized['description'])}</p>
       <a class="read-button" href="{post_path(feature)}">{labels['read']}<span aria-hidden="true">↗</span></a>
+      <div class="feature-meta metadata">{metadata(feature, lang)}</div>
     </div>
   </section>
   <section class="articles" id="articles" aria-labelledby="articles-title">
@@ -206,6 +227,7 @@ def article_page(lang, post, site):
     category = post["category"]
     sections = "".join(f"<section><h2>{e(heading)}</h2><p>{e(text)}</p></section>" for heading, text in localized["sections"])
     next_post = POSTS[(POSTS.index(post) + 1) % len(POSTS)]
+    diagram = shot_timeline(localized["timeline"], base, post["image"]) if "timeline" in localized else ""
     body = f"""
 <main id="main" class="frame article">
   <a class="back-link" href="../../#articles"><span aria-hidden="true">←</span> {labels['back']}</a>
@@ -220,6 +242,7 @@ def article_page(lang, post, site):
       <img src="{base}assets/{e(post['image'])}" alt="{e(localized['alt'])}" fetchpriority="high">
       <figcaption>{labels['illustration']}</figcaption>
     </figure>
+    {diagram}
     <div class="prose">{sections}</div>
   </article>
   <aside class="next-post">
@@ -227,6 +250,23 @@ def article_page(lang, post, site):
   </aside>
 </main>"""
     return shell(lang, post_path(post), localized["title"], localized["description"], body, site, post["image"])
+
+
+def shot_timeline(timeline, base, image):
+    stages = "".join(
+        f'''<li>
+          <div class="timeline-frame"><img src="{base}assets/{e(image)}" alt="" loading="lazy"></div>
+          <p class="timeline-time">{seconds:02d}s</p>
+          <h3>{e(title)}</h3>
+          <p>{e(note)}</p>
+        </li>'''
+        for seconds, title, note in timeline["stages"]
+    )
+    return f"""
+    <figure class="shot-timeline">
+      <figcaption><h2>{e(timeline['title'])}</h2><p>{e(timeline['note'])}</p></figcaption>
+      <ol>{stages}</ol>
+    </figure>"""
 
 
 def about_page(lang, site):
@@ -272,6 +312,10 @@ def rss(lang, site):
 
 
 def build(site):
+    if NEWSLETTER_URL:
+        signup = urlsplit(NEWSLETTER_URL)
+        if signup.scheme != "https" or not signup.hostname or signup.username is not None:
+            raise ValueError("The newsletter signup URL must be a public HTTPS address.")
     shutil.copytree(ROOT / "assets", DIST / "assets", dirs_exist_ok=True)
     write(".nojekyll", "")
     sitemap = XML.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")

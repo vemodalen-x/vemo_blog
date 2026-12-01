@@ -1,4 +1,5 @@
 {
+  "newsletter_url": "",
   "categories": {
     "workflow": {"zh": "工作流", "en": "Workflow"},
     "prompt": {"zh": "提示词", "en": "Prompting"},
@@ -14,6 +15,15 @@
         "title": "从单帧到镜头",
         "description": "先用关键帧确定画面，再把运动拆成可控的部分。用一个短镜头建立可复用的图生视频流程。",
         "alt": "黑色岩原上悬浮着一座发出浅绿色光芒的矩形门",
+        "timeline": {
+          "title": "四秒镜头的检查点",
+          "note": "同一张关键帧的局部放大示意。建议对照检查生成片段的起点、中段和终点。",
+          "stages": [
+            [0, "建立空间", "先看到前景岩石、门框和地平线。"],
+            [2, "检查前推", "观察前景岩石与门框之间的相对位移。"],
+            [4, "检查反光", "确认水面的反光和门框光源一致。"]
+          ]
+        },
         "sections": [
           ["先确定关键帧", "挑一个四到六秒的镜头，并写下观众在结尾应该注意到什么。以封面的发光门为例，可以把目标定为“随着镜头靠近，观众发现水中先出现反光”。先把门的位置、地平线、光源方向和反光范围定在关键帧里。检查它们之间的关系，再进入视频生成。"],
           ["给摄影机和场景各分配一个动作", "第一轮只测试缓慢前推，让门保持静止，薄雾横向移动。生成结果如果把前推做成了变焦，可以检查前景石块与远处门框的相对位移。前推通常会改变这种视差，单纯变焦不会。先确定摄影机运动，再加入雾量变化或光线脉动。"],
@@ -24,6 +34,15 @@
         "title": "From a Still to a Shot",
         "description": "Set the composition with a keyframe, then break motion into parts you can control. Build a repeatable image-to-video workflow around one short shot.",
         "alt": "A pale green rectangular portal floats above a dark field of volcanic rock",
+        "timeline": {
+          "title": "Review points for a four-second shot",
+          "note": "These crops use the same keyframe. Review the generated clip at its start, middle, and end.",
+          "stages": [
+            [0, "Establish the space", "Locate the foreground rocks, the portal, and the horizon."],
+            [2, "Check the push-in", "Watch how the foreground rocks shift relative to the portal."],
+            [4, "Inspect the reflection", "Check that the reflections on the water match the light from the portal."]
+          ]
+        },
         "sections": [
           ["Set your keyframe first", "Pick a four- to six-second shot and write down what the viewer should notice at the end. For the glowing portal on the cover, you might want the viewer to discover its reflection as the camera approaches. Set the portal’s position, horizon, light direction, and reflection in the still. Check that they make sense together before generating motion."],
           ["Give the camera and the scene one move each", "Start with a slow push-in. Keep the portal anchored and have the fog drift across the frame. If the result looks like a zoom, check how foreground rocks shift relative to the portal. A push-in usually changes that parallax. A zoom alone keeps those spatial relationships fixed. Settle the camera move before adding changes in fog density or light."],
