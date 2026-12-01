@@ -1,0 +1,52 @@
+[
+  {
+    "title": "AI Agent 真的能比摄影师更会构图吗？一次可复现实验",
+    "angle": "Compare rule-based composition, VLM-only and agent-with-skills under the same framing constraints.",
+    "audience": "摄影师与 CV 工程师",
+    "evidence_needed": "同场景候选裁剪、人工盲选、评判分歧、失败案例；未跑实验前不得写胜率。",
+    "impact": 5,
+    "feasibility": 4,
+    "originality": 5,
+    "discussion": 5
+  },
+  {
+    "title": "Agentic AI 真的比固定 CV Pipeline 更适合手机影像吗？",
+    "angle": "Define boundaries between deterministic on-device CV and reasoned agent tool orchestration.",
+    "audience": "AI 工程师与移动影像产品经理",
+    "evidence_needed": "真实 pipeline 架构、端侧延迟预算、样例任务分解、成本估计及假设限制。",
+    "impact": 5,
+    "feasibility": 4,
+    "originality": 5,
+    "discussion": 5
+  },
+  {
+    "title": "人像 Matting 最容易翻车的五种场景，以及如何测",
+    "angle": "Show where benchmarks miss hair, motion blur and transparent objects; propose defensible evaluations.",
+    "audience": "计算摄影研究者与移动开发者",
+    "evidence_needed": "权限合规的失败样例、alpha 边界误差、评估脚本及审查方法。",
+    "impact": 4,
+    "feasibility": 5,
+    "originality": 4,
+    "discussion": 4
+  },
+  {
+    "title": "把个人审美变成推荐系统：滤镜 Agent 需要哪些反馈信号？",
+    "angle": "Separate content semantics from personalized taste; explain cold start and feedback loops.",
+    "audience": "AI 影像创作者与推荐系统开发者",
+    "evidence_needed": "明确的特征/评分定义、演示集、主观评估协议及隐私约束。",
+    "impact": 5,
+    "feasibility": 4,
+    "originality": 5,
+    "discussion": 4
+  },
+  {
+    "title": "One-step Diffusion、Flow Matching 与手机超分：怎么做公平比较？",
+    "angle": "Compare deployment constraints, compute, artifacts and reproducibility rather than cherry-picked visuals.",
+    "audience": "模型部署工程师与画质研究人员",
+    "evidence_needed": "公开配置的实验设置、统一输入、时延与质量评价、失败样例。",
+    "impact": 4,
+    "feasibility": 3,
+    "originality": 5,
+    "discussion": 4
+  }
+]
