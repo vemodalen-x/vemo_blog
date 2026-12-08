@@ -17,20 +17,15 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const filters = document.querySelector(".filters");
-if (filters) {
-  filters.classList.add("enabled");
-  filters.addEventListener("click", (event) => {
-    const selected = event.target.closest("[data-filter]");
-    if (!selected) return;
-    for (const button of filters.querySelectorAll("button")) {
-      button.setAttribute("aria-pressed", String(button === selected));
-    }
-    for (const card of document.querySelectorAll(".story-card")) {
-      card.hidden = selected.dataset.filter !== "all" && card.dataset.category !== selected.dataset.filter;
-    }
-  });
+// Matching sections in both translations use the same anchor.
+const languageLink = document.querySelector(".language");
+const translatedPage = languageLink.href;
+function updateLanguageLink() {
+  const section = document.getElementById(location.hash.slice(1));
+  languageLink.href = section?.matches(".prose h2") ? translatedPage + location.hash : translatedPage;
 }
+updateLanguageLink();
+window.addEventListener("hashchange", updateLanguageLink);
 
 const dialog = document.querySelector(".search-dialog");
 const searchButton = document.querySelector(".search-toggle");
