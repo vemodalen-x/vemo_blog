@@ -27,27 +27,31 @@
     <a href="../../../en/" class="brand" aria-label="Vemo Journal"><span>Vemo Studio</span><span class="brand-journal">Journal</span></a>
     <nav class="nav" aria-label="Menu" id="navigation">
       <a href="../../../en/">Home</a>
-      <a href="../../../en/#articles">Articles</a>
+      <a href="../../../en/topics/">Articles</a>
       <a href="../../../en/about/">About</a>
       <a href="https://vemostudio.vemodalen.chatgpt.site/en/">Back to Studio</a>
     </nav>
     <div class="header-tools">
       <button class="icon-button search-toggle" type="button" aria-label="Search" title="Search (Ctrl / ⌘ K)"><span class="magnifier" aria-hidden="true"></span></button>
-      <a class="language" href="../../../posts/can-an-ai-agent-pick-the-next-shot/" lang="zh-Hans"><span aria-hidden="true">◎</span>中文</a>
+      <a class="language" href="../../../posts/can-an-ai-agent-pick-the-next-shot/" lang="zh-Hans">中文</a>
       <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><span aria-hidden="true">☰</span></button>
     </div>
   </div>
 </header>
 
 <main id="main" class="frame article">
-  <a class="back-link" href="../../#articles"><span aria-hidden="true">←</span> All articles</a>
+  <a class="back-link" href="../../topics/"><span aria-hidden="true">←</span> All articles</a>
   <article>
     <header class="article-header">
-      <span class="category-tag quality">Quality</span>
+      <a class="category-tag quality" href="../../topics/quality/">Quality</a>
       <h1>Can an AI agent pick the next shot? Try the edit test</h1>
       <p>Same opening shot, two edits. Vote first, then look at the cut and see how I plan to test the agent’s judgment.</p>
       <div class="metadata"><time datetime="2026-12-01">Dec 1, 2026</time><span aria-hidden="true">·</span><span>2 min read</span></div>
     </header>
+    <details class="article-toc">
+      <summary>On this page</summary>
+      <nav aria-label="On this page"><ol><li><a href="#section-1">The part I want to delegate</a></li><li><a href="#section-2">The demo changes one variable</a></li><li><a href="#section-3">Does a checklist improve the choice?</a></li><li><a href="#section-4">What I’ll measure</a></li><li><a href="#section-5">What made the cut for you?</a></li></ol></nav>
+    </details>
     
 <section class="match-cut" data-match-cut data-reference="Lead-in shot"
     data-recorded="Your anonymous vote was counted" data-unavailable="Voting is temporarily unavailable. Try again or open the breakdown."
@@ -80,8 +84,8 @@
   </details>
 </section>
 <script src="../../../assets/match-cut.js" defer></script>
+    <div class="prose"><section><h2 id="section-1" tabindex="-1">The part I want to delegate</h2><p>Say I generate six versions of a four-second push-in. Each can look convincing on its own. I still need one that cuts with the previous shot. An agent could help with the first pass by directing me to the edit point and telling me what to review. An overall beauty score would give me little to work with.</p></section><section><h2 id="section-2" tabindex="-1">The demo changes one variable</h2><p>Both edits use the same illustration. I animated a two-dimensional pan and kept the subject, light and composition consistent across the cut. The direction after the cut is the variable. The full test will use generated video candidates with separate cases for parallax, reflections and subject drift.</p></section><section><h2 id="section-3" tabindex="-1">Does a checklist improve the choice?</h2><p>I’ll show the same clips to the same vision model twice. In one pass it ranks candidates directly. In the other it checks subject position, motion, light and reflections, then ranks the candidates and cites the clip and timecode for its evidence. Both passes get the same inputs, context and budget. I’ll shuffle the candidate order and collect independent choices from photographers or editors before looking at where they disagree.</p></section><section><h2 id="section-4" tabindex="-1">What I’ll measure</h2><p>I’ll record whether the model ranks the edit reviewers would use, whether its evidence holds up at the cited timecode, and how long the final review takes. For example, if it flags a jump in a reflection at 3.2 seconds, a reviewer should be able to find that change. The blind test is open now. Model comparisons and review times will follow after the experiment runs.</p></section><section><h2 id="section-5" tabindex="-1">What made the cut for you?</h2><p>A or B? Which frame decided it for you? If you prefer the jolt in A, what would you use it to say?</p></section></div>
     
-    <div class="prose"><section><h2>The part I want to delegate</h2><p>Say I generate six versions of a four-second push-in. Each can look convincing on its own. I still need one that cuts with the previous shot. An agent could help with the first pass by directing me to the edit point and telling me what to review. An overall beauty score would give me little to work with.</p></section><section><h2>The demo changes one variable</h2><p>Both edits use the same illustration. I animated a two-dimensional pan and kept the subject, light and composition consistent across the cut. The direction after the cut is the variable. The full test will use generated video candidates with separate cases for parallax, reflections and subject drift.</p></section><section><h2>Does a checklist improve the choice?</h2><p>I’ll show the same clips to the same vision model twice. In one pass it ranks candidates directly. In the other it checks subject position, motion, light and reflections, then ranks the candidates and cites the clip and timecode for its evidence. Both passes get the same inputs, context and budget. I’ll shuffle the candidate order and collect independent choices from photographers or editors before looking at where they disagree.</p></section><section><h2>What I’ll measure</h2><p>I’ll record whether the model ranks the edit reviewers would use, whether its evidence holds up at the cited timecode, and how long the final review takes. For example, if it flags a jump in a reflection at 3.2 seconds, a reviewer should be able to find that change. The blind test is open now. Model comparisons and review times will follow after the experiment runs.</p></section><section><h2>What made the cut for you?</h2><p>A or B? Which frame decided it for you? If you prefer the jolt in A, what would you use it to say?</p></section></div>
   </article>
   <aside class="next-post">
     <a href="../from-frame-to-shot/"><span>Keep reading</span><strong>From a Still to a Shot</strong><span class="next-arrow" aria-hidden="true">↗</span></a>

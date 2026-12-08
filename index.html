@@ -27,13 +27,13 @@
     <a href="./" class="brand" aria-label="Vemo Journal"><span>Vemo Studio</span><span class="brand-journal">Journal</span></a>
     <nav class="nav" aria-label="菜单" id="navigation">
       <a href="./" aria-current="page">首页</a>
-      <a href="#articles">文章</a>
+      <a href="topics/">文章</a>
       <a href="about/">关于</a>
       <a href="https://vemostudio.vemodalen.chatgpt.site/">返回工作室</a>
     </nav>
     <div class="header-tools">
       <button class="icon-button search-toggle" type="button" aria-label="搜索" title="搜索 (Ctrl / ⌘ K)"><span class="magnifier" aria-hidden="true"></span></button>
-      <a class="language" href="en/" lang="en"><span aria-hidden="true">◎</span>EN</a>
+      <a class="language" href="en/" lang="en">EN</a>
       <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="菜单"><span aria-hidden="true">☰</span></button>
     </div>
   </div>
@@ -41,67 +41,67 @@
 
 <main id="main" class="frame home">
   <section class="intro" aria-labelledby="intro-title">
-    <p class="eyebrow"><span aria-hidden="true"></span>AI 影像技术博客</p>
     <h1 id="intro-title">探索 <em>AI</em> 影像的制作方法</h1>
     <p class="intro-copy">从提示词、关键帧到成片。记录生成式影像制作里可复用的方法。</p>
   </section>
   <section class="feature" aria-labelledby="feature-title">
     <img class="feature-image" src="assets/portal.webp" alt="黑色岩原上有一座浅绿色发光门，前景是积水与岩石" fetchpriority="high">
     <div class="feature-content">
-      <p class="feature-tag">精选文章</p>
+      <p class="feature-tag">精选文章 · 画质评估</p>
       <h2 id="feature-title">AI Agent 能替我挑片吗？先做一道剪辑盲测</h2>
       <p class="feature-description">同一个开头，两种剪法。先投票，再看切点发生了什么，以及我会怎样测试 Agent 的选片判断。</p>
       <a class="read-button" href="posts/can-an-ai-agent-pick-the-next-shot/">阅读文章<span aria-hidden="true">↗</span></a>
       <div class="feature-meta metadata"><time datetime="2026-12-01">2026年12月1日</time><span aria-hidden="true">·</span><span>2 分钟阅读</span></div>
     </div>
   </section>
+  
   <section class="articles" id="articles" aria-labelledby="articles-title">
     <div class="section-header">
-      <h2 id="articles-title">最新文章</h2>
-      <div class="filters" aria-label="文章"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="workflow" aria-pressed="false">工作流</button><button type="button" data-filter="prompt" aria-pressed="false">提示词</button><button type="button" data-filter="quality" aria-pressed="false">画质评估</button></div>
+      <h2 id="articles-title">更多文章</h2>
+      <nav class="filters" aria-label="按主题浏览"><a href="topics/" data-filter="all">全部 <span>5</span></a><a href="topics/workflow/" data-filter="workflow">工作流 <span>2</span></a><a href="topics/prompt/" data-filter="prompt">提示词 <span>1</span></a><a href="topics/quality/" data-filter="quality">画质评估 <span>2</span></a></nav>
     </div>
     <div class="story-grid">
     <article class="story-card" data-category="workflow">
-      <a class="story-link" href="posts/from-frame-to-shot/">
-        <img src="assets/portal.webp" alt="黑色岩原上悬浮着一座发出浅绿色光芒的矩形门" loading="lazy" decoding="async" width="960" height="640">
+      <a class="story-link" href="posts/from-frame-to-shot/" aria-labelledby="card-from-frame-to-shot">
+        <img src="assets/portal.webp" alt="" loading="lazy" decoding="async" width="960" height="640">
         <div class="story-content">
           <span class="category-tag workflow">工作流</span>
-          <h3>从单帧到镜头</h3>
+          <h3 id="card-from-frame-to-shot">从单帧到镜头</h3>
           <p>先用关键帧确定画面，再把运动拆成可控的部分。用一个短镜头建立可复用的图生视频流程。</p>
-          <div class="story-bottom"><div class="metadata"><time datetime="2026-12-01">2026年12月1日</time><span aria-hidden="true">·</span><span>2 分钟阅读</span></div><span class="story-arrow" aria-hidden="true">↗</span></div>
+          <div class="story-bottom"><div class="metadata"><time datetime="2026-12-01">2026年12月1日</time><span aria-hidden="true">·</span><span>2 分钟阅读</span></div></div>
         </div>
       </a>
     </article>
     <article class="story-card" data-category="workflow">
-      <a class="story-link" href="posts/consistency-between-shots/">
-        <img src="assets/astronaut.webp" alt="一名身穿橙色宇航服的人站在深蓝色走廊中" loading="lazy" decoding="async" width="960" height="640">
+      <a class="story-link" href="posts/consistency-between-shots/" aria-labelledby="card-consistency-between-shots">
+        <img src="assets/astronaut.webp" alt="" loading="lazy" decoding="async" width="960" height="640">
         <div class="story-content">
           <span class="category-tag workflow">工作流</span>
-          <h3>让相邻镜头保持一致</h3>
+          <h3 id="card-consistency-between-shots">让相邻镜头保持一致</h3>
           <p>给角色、光线和空间建立参考，再用两镜头剪辑找出连续性问题。</p>
-          <div class="story-bottom"><div class="metadata"><time datetime="2026-12-01">2026年12月1日</time><span aria-hidden="true">·</span><span>1 分钟阅读</span></div><span class="story-arrow" aria-hidden="true">↗</span></div>
+          <div class="story-bottom"><div class="metadata"><time datetime="2026-12-01">2026年12月1日</time><span aria-hidden="true">·</span><span>1 分钟阅读</span></div></div>
         </div>
       </a>
     </article>
     <article class="story-card" data-category="prompt">
-      <a class="story-link" href="posts/write-a-shot-prompt/">
-        <img src="assets/cube.webp" alt="昏暗实验室内，一只半透明立方体发出紫蓝色光束" loading="lazy" decoding="async" width="960" height="640">
+      <a class="story-link" href="posts/write-a-shot-prompt/" aria-labelledby="card-write-a-shot-prompt">
+        <img src="assets/cube.webp" alt="" loading="lazy" decoding="async" width="960" height="640">
         <div class="story-content">
           <span class="category-tag prompt">提示词</span>
-          <h3>像写分镜一样写提示词</h3>
+          <h3 id="card-write-a-shot-prompt">像写分镜一样写提示词</h3>
           <p>把景别、光源和运动写成可检查的指令，减少反复试词的成本。</p>
-          <div class="story-bottom"><div class="metadata"><time datetime="2026-12-01">2026年12月1日</time><span aria-hidden="true">·</span><span>1 分钟阅读</span></div><span class="story-arrow" aria-hidden="true">↗</span></div>
+          <div class="story-bottom"><div class="metadata"><time datetime="2026-12-01">2026年12月1日</time><span aria-hidden="true">·</span><span>1 分钟阅读</span></div></div>
         </div>
       </a>
     </article>
     <article class="story-card" data-category="quality">
-      <a class="story-link" href="posts/review-video-quality/">
-        <img src="assets/canyon.webp" alt="一道阳光照进橘红色峡谷，谷底站着一个人" loading="lazy" decoding="async" width="960" height="640">
+      <a class="story-link" href="posts/review-video-quality/" aria-labelledby="card-review-video-quality">
+        <img src="assets/canyon.webp" alt="" loading="lazy" decoding="async" width="960" height="640">
         <div class="story-content">
           <span class="category-tag quality">画质评估</span>
-          <h3>怎样评估一段 AI 视频</h3>
+          <h3 id="card-review-video-quality">怎样评估一段 AI 视频</h3>
           <p>从时间稳定性、运动表现和交付条件三个角度检查片段。</p>
-          <div class="story-bottom"><div class="metadata"><time datetime="2026-12-01">2026年12月1日</time><span aria-hidden="true">·</span><span>1 分钟阅读</span></div><span class="story-arrow" aria-hidden="true">↗</span></div>
+          <div class="story-bottom"><div class="metadata"><time datetime="2026-12-01">2026年12月1日</time><span aria-hidden="true">·</span><span>1 分钟阅读</span></div></div>
         </div>
       </a>
     </article></div>

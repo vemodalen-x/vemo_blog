@@ -27,27 +27,31 @@
     <a href="../../" class="brand" aria-label="Vemo Journal"><span>Vemo Studio</span><span class="brand-journal">Journal</span></a>
     <nav class="nav" aria-label="菜单" id="navigation">
       <a href="../../">首页</a>
-      <a href="../../#articles">文章</a>
+      <a href="../../topics/">文章</a>
       <a href="../../about/">关于</a>
       <a href="https://vemostudio.vemodalen.chatgpt.site/">返回工作室</a>
     </nav>
     <div class="header-tools">
       <button class="icon-button search-toggle" type="button" aria-label="搜索" title="搜索 (Ctrl / ⌘ K)"><span class="magnifier" aria-hidden="true"></span></button>
-      <a class="language" href="../../en/posts/can-an-ai-agent-pick-the-next-shot/" lang="en"><span aria-hidden="true">◎</span>EN</a>
+      <a class="language" href="../../en/posts/can-an-ai-agent-pick-the-next-shot/" lang="en">EN</a>
       <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="菜单"><span aria-hidden="true">☰</span></button>
     </div>
   </div>
 </header>
 
 <main id="main" class="frame article">
-  <a class="back-link" href="../../#articles"><span aria-hidden="true">←</span> 返回文章列表</a>
+  <a class="back-link" href="../../topics/"><span aria-hidden="true">←</span> 返回文章列表</a>
   <article>
     <header class="article-header">
-      <span class="category-tag quality">画质评估</span>
+      <a class="category-tag quality" href="../../topics/quality/">画质评估</a>
       <h1>AI Agent 能替我挑片吗？先做一道剪辑盲测</h1>
       <p>同一个开头，两种剪法。先投票，再看切点发生了什么，以及我会怎样测试 Agent 的选片判断。</p>
       <div class="metadata"><time datetime="2026-12-01">2026年12月1日</time><span aria-hidden="true">·</span><span>2 分钟阅读</span></div>
     </header>
+    <details class="article-toc">
+      <summary>本文目录</summary>
+      <nav aria-label="本文目录"><ol><li><a href="#section-1">我想交给 Agent 的是初筛</a></li><li><a href="#section-2">这道题只改一个变量</a></li><li><a href="#section-3">怎么判断多一步检查有没有用</a></li><li><a href="#section-4">我会记录三件事</a></li><li><a href="#section-5">想听听你的判断</a></li></ol></nav>
+    </details>
     
 <section class="match-cut" data-match-cut data-reference="前镜头"
     data-recorded="已计入你的匿名选择" data-unavailable="投票暂时无法提交。可以重试，也可以直接查看拆解。"
@@ -80,8 +84,8 @@
   </details>
 </section>
 <script src="../../assets/match-cut.js" defer></script>
+    <div class="prose"><section><h2 id="section-1" tabindex="-1">我想交给 Agent 的是初筛</h2><p>假设做一个四秒的前推镜头，生成工具给了我六条变体。每条单独看都说得通，但我需要知道哪条能接住上一镜。初筛值得自动化的地方，是它能把我带到具体的切点，并告诉我应该复核什么。只给一个好看程度的分数，对剪辑决定帮助有限。</p></section><section><h2 id="section-2" tabindex="-1">这道题只改一个变量</h2><p>上面的 A、B 来自同一张插画。我用二维位移模拟两段拼接，让主体、光线与构图保持一致，只改变切点后的运动方向。这是可控演示。正式测试会用真实的生成视频候选，另外处理视差、反光和主体漂移。</p></section><section><h2 id="section-3" tabindex="-1">怎么判断多一步检查有没有用</h2><p>我会用同一个视觉模型看同一批短片。第一轮直接排名，第二轮先检查主体位置、运动方向、光线和反光，并附上片段与时间点，再排名。给两轮相同的素材、上下文和预算，随机打乱候选顺序。请几位剪辑或摄影同好独立选片，先记录他们在哪里有分歧。</p></section><section><h2 id="section-4" tabindex="-1">我会记录三件事</h2><p>第一，模型能否把更多人愿意采用的镜头排到前面。第二，按它给出的时间点回看，能否找到所说的问题。第三，复核之后是否真的节省时间。例如模型指出 3.2 秒处水面反光跳变，应该能从候选镜头里定位到该变化。这里先公开盲测，模型对照和节省时间的数据会在跑完后补上。</p></section><section><h2 id="section-5" tabindex="-1">想听听你的判断</h2><p>你选 A 还是 B？哪一帧让你做了决定？如果你本来就喜欢 A 的那下顿挫，也欢迎说说你希望它服务什么叙事意图。</p></section></div>
     
-    <div class="prose"><section><h2>我想交给 Agent 的是初筛</h2><p>假设做一个四秒的前推镜头，生成工具给了我六条变体。每条单独看都说得通，但我需要知道哪条能接住上一镜。初筛值得自动化的地方，是它能把我带到具体的切点，并告诉我应该复核什么。只给一个好看程度的分数，对剪辑决定帮助有限。</p></section><section><h2>这道题只改一个变量</h2><p>上面的 A、B 来自同一张插画。我用二维位移模拟两段拼接，让主体、光线与构图保持一致，只改变切点后的运动方向。这是可控演示。正式测试会用真实的生成视频候选，另外处理视差、反光和主体漂移。</p></section><section><h2>怎么判断多一步检查有没有用</h2><p>我会用同一个视觉模型看同一批短片。第一轮直接排名，第二轮先检查主体位置、运动方向、光线和反光，并附上片段与时间点，再排名。给两轮相同的素材、上下文和预算，随机打乱候选顺序。请几位剪辑或摄影同好独立选片，先记录他们在哪里有分歧。</p></section><section><h2>我会记录三件事</h2><p>第一，模型能否把更多人愿意采用的镜头排到前面。第二，按它给出的时间点回看，能否找到所说的问题。第三，复核之后是否真的节省时间。例如模型指出 3.2 秒处水面反光跳变，应该能从候选镜头里定位到该变化。这里先公开盲测，模型对照和节省时间的数据会在跑完后补上。</p></section><section><h2>想听听你的判断</h2><p>你选 A 还是 B？哪一帧让你做了决定？如果你本来就喜欢 A 的那下顿挫，也欢迎说说你希望它服务什么叙事意图。</p></section></div>
   </article>
   <aside class="next-post">
     <a href="../from-frame-to-shot/"><span>继续阅读</span><strong>从单帧到镜头</strong><span class="next-arrow" aria-hidden="true">↗</span></a>

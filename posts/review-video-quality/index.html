@@ -27,34 +27,38 @@
     <a href="../../" class="brand" aria-label="Vemo Journal"><span>Vemo Studio</span><span class="brand-journal">Journal</span></a>
     <nav class="nav" aria-label="菜单" id="navigation">
       <a href="../../">首页</a>
-      <a href="../../#articles">文章</a>
+      <a href="../../topics/">文章</a>
       <a href="../../about/">关于</a>
       <a href="https://vemostudio.vemodalen.chatgpt.site/">返回工作室</a>
     </nav>
     <div class="header-tools">
       <button class="icon-button search-toggle" type="button" aria-label="搜索" title="搜索 (Ctrl / ⌘ K)"><span class="magnifier" aria-hidden="true"></span></button>
-      <a class="language" href="../../en/posts/review-video-quality/" lang="en"><span aria-hidden="true">◎</span>EN</a>
+      <a class="language" href="../../en/posts/review-video-quality/" lang="en">EN</a>
       <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="菜单"><span aria-hidden="true">☰</span></button>
     </div>
   </div>
 </header>
 
 <main id="main" class="frame article">
-  <a class="back-link" href="../../#articles"><span aria-hidden="true">←</span> 返回文章列表</a>
+  <a class="back-link" href="../../topics/"><span aria-hidden="true">←</span> 返回文章列表</a>
   <article>
     <header class="article-header">
-      <span class="category-tag quality">画质评估</span>
+      <a class="category-tag quality" href="../../topics/quality/">画质评估</a>
       <h1>怎样评估一段 AI 视频</h1>
       <p>从时间稳定性、运动表现和交付条件三个角度检查片段。</p>
       <div class="metadata"><time datetime="2026-12-01">2026年12月1日</time><span aria-hidden="true">·</span><span>1 分钟阅读</span></div>
     </header>
+    <details class="article-toc">
+      <summary>本文目录</summary>
+      <nav aria-label="本文目录"><ol><li><a href="#section-1">先按正常速度看</a></li><li><a href="#section-2">把运动问题分开记录</a></li><li><a href="#section-3">按实际交付尺寸复看</a></li></ol></nav>
+    </details>
     
     <figure class="article-cover">
       <img src="../../assets/canyon.webp" alt="一道阳光照进橘红色峡谷，谷底站着一个人" fetchpriority="high">
       <figcaption>AI 生成示意图</figcaption>
     </figure>
+    <div class="prose"><section><h2 id="section-1" tabindex="-1">先按正常速度看</h2><p>完整播放一遍，记下让你分神的时刻。重点观察不该变化的细节，比如峡谷岩壁的纹路、衣服边缘和地面阴影。慢放能帮助定位问题，是否需要修复则可以结合正常速度和最终观看尺寸判断。</p></section><section><h2 id="section-2" tabindex="-1">把运动问题分开记录</h2><p>记录问题发生在哪个时间点、出现在哪个物体上。例如“第 2 秒，人物右手轮廓突然变化”会比“运动不自然”更便于复查。检查主体、摄影机和背景各自的运动，再判断需要调整提示词、参考帧还是剪辑点。</p></section><section><h2 id="section-3" tabindex="-1">按实际交付尺寸复看</h2><p>先按最终宽高比裁切，再检查主体是否出框、暗部有没有压缩色带、细节是否出现闪烁。给每一条候选标记可用的时间段。对于只在开头或结尾出现的缺陷，可以先试着缩短镜头，再决定是否重做。</p></section></div>
     
-    <div class="prose"><section><h2>先按正常速度看</h2><p>完整播放一遍，记下让你分神的时刻。重点观察不该变化的细节，比如峡谷岩壁的纹路、衣服边缘和地面阴影。慢放能帮助定位问题，是否需要修复则可以结合正常速度和最终观看尺寸判断。</p></section><section><h2>把运动问题分开记录</h2><p>记录问题发生在哪个时间点、出现在哪个物体上。例如“第 2 秒，人物右手轮廓突然变化”会比“运动不自然”更便于复查。检查主体、摄影机和背景各自的运动，再判断需要调整提示词、参考帧还是剪辑点。</p></section><section><h2>按实际交付尺寸复看</h2><p>先按最终宽高比裁切，再检查主体是否出框、暗部有没有压缩色带、细节是否出现闪烁。给每一条候选标记可用的时间段。对于只在开头或结尾出现的缺陷，可以先试着缩短镜头，再决定是否重做。</p></section></div>
   </article>
   <aside class="next-post">
     <a href="../can-an-ai-agent-pick-the-next-shot/"><span>继续阅读</span><strong>AI Agent 能替我挑片吗？先做一道剪辑盲测</strong><span class="next-arrow" aria-hidden="true">↗</span></a>

@@ -27,34 +27,38 @@
     <a href="../../" class="brand" aria-label="Vemo Journal"><span>Vemo Studio</span><span class="brand-journal">Journal</span></a>
     <nav class="nav" aria-label="菜单" id="navigation">
       <a href="../../">首页</a>
-      <a href="../../#articles">文章</a>
+      <a href="../../topics/">文章</a>
       <a href="../../about/">关于</a>
       <a href="https://vemostudio.vemodalen.chatgpt.site/">返回工作室</a>
     </nav>
     <div class="header-tools">
       <button class="icon-button search-toggle" type="button" aria-label="搜索" title="搜索 (Ctrl / ⌘ K)"><span class="magnifier" aria-hidden="true"></span></button>
-      <a class="language" href="../../en/posts/consistency-between-shots/" lang="en"><span aria-hidden="true">◎</span>EN</a>
+      <a class="language" href="../../en/posts/consistency-between-shots/" lang="en">EN</a>
       <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="菜单"><span aria-hidden="true">☰</span></button>
     </div>
   </div>
 </header>
 
 <main id="main" class="frame article">
-  <a class="back-link" href="../../#articles"><span aria-hidden="true">←</span> 返回文章列表</a>
+  <a class="back-link" href="../../topics/"><span aria-hidden="true">←</span> 返回文章列表</a>
   <article>
     <header class="article-header">
-      <span class="category-tag workflow">工作流</span>
+      <a class="category-tag workflow" href="../../topics/workflow/">工作流</a>
       <h1>让相邻镜头保持一致</h1>
       <p>给角色、光线和空间建立参考，再用两镜头剪辑找出连续性问题。</p>
       <div class="metadata"><time datetime="2026-12-01">2026年12月1日</time><span aria-hidden="true">·</span><span>1 分钟阅读</span></div>
     </header>
+    <details class="article-toc">
+      <summary>本文目录</summary>
+      <nav aria-label="本文目录"><ol><li><a href="#section-1">挑出必须一致的特征</a></li><li><a href="#section-2">画一张简单的机位图</a></li><li><a href="#section-3">带着剪辑点检查结果</a></li></ol></nav>
+    </details>
     
     <figure class="article-cover">
       <img src="../../assets/astronaut.webp" alt="一名身穿橙色宇航服的人站在深蓝色走廊中" fetchpriority="high">
       <figcaption>AI 生成示意图</figcaption>
     </figure>
+    <div class="prose"><section><h2 id="section-1" tabindex="-1">挑出必须一致的特征</h2><p>为角色选一张清楚的参考图，列出在不同景别下仍能辨认的特征。比如橙色宇航服、哑光头盔和肩部的浅色接缝。画面构图可以随镜头变化，这些特征则需要保留。工具支持角色或图像参考时，尽量沿用同一组参考素材。</p></section><section><h2 id="section-2" tabindex="-1">画一张简单的机位图</h2><p>在平面图上标出角色的移动方向、走廊出口和主光的位置。先生成远景，再生成同一侧的中景，保留出口与光源的相对位置。检查剪辑点前后，角色进出画面的方向是否连贯。</p></section><section><h2 id="section-3" tabindex="-1">带着剪辑点检查结果</h2><p>把两个镜头直接拼接，在正常播放速度下查看切换。再抽取切换前后两帧并排比较服装、光向和视线。一次修一个最显眼的问题。参考素材、关键帧和镜头描述逐一调整，便于判断哪项改动有效。</p></section></div>
     
-    <div class="prose"><section><h2>挑出必须一致的特征</h2><p>为角色选一张清楚的参考图，列出在不同景别下仍能辨认的特征。比如橙色宇航服、哑光头盔和肩部的浅色接缝。画面构图可以随镜头变化，这些特征则需要保留。工具支持角色或图像参考时，尽量沿用同一组参考素材。</p></section><section><h2>画一张简单的机位图</h2><p>在平面图上标出角色的移动方向、走廊出口和主光的位置。先生成远景，再生成同一侧的中景，保留出口与光源的相对位置。检查剪辑点前后，角色进出画面的方向是否连贯。</p></section><section><h2>带着剪辑点检查结果</h2><p>把两个镜头直接拼接，在正常播放速度下查看切换。再抽取切换前后两帧并排比较服装、光向和视线。一次修一个最显眼的问题。参考素材、关键帧和镜头描述逐一调整，便于判断哪项改动有效。</p></section></div>
   </article>
   <aside class="next-post">
     <a href="../write-a-shot-prompt/"><span>继续阅读</span><strong>像写分镜一样写提示词</strong><span class="next-arrow" aria-hidden="true">↗</span></a>

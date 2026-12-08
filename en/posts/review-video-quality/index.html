@@ -27,34 +27,38 @@
     <a href="../../../en/" class="brand" aria-label="Vemo Journal"><span>Vemo Studio</span><span class="brand-journal">Journal</span></a>
     <nav class="nav" aria-label="Menu" id="navigation">
       <a href="../../../en/">Home</a>
-      <a href="../../../en/#articles">Articles</a>
+      <a href="../../../en/topics/">Articles</a>
       <a href="../../../en/about/">About</a>
       <a href="https://vemostudio.vemodalen.chatgpt.site/en/">Back to Studio</a>
     </nav>
     <div class="header-tools">
       <button class="icon-button search-toggle" type="button" aria-label="Search" title="Search (Ctrl / ⌘ K)"><span class="magnifier" aria-hidden="true"></span></button>
-      <a class="language" href="../../../posts/review-video-quality/" lang="zh-Hans"><span aria-hidden="true">◎</span>中文</a>
+      <a class="language" href="../../../posts/review-video-quality/" lang="zh-Hans">中文</a>
       <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><span aria-hidden="true">☰</span></button>
     </div>
   </div>
 </header>
 
 <main id="main" class="frame article">
-  <a class="back-link" href="../../#articles"><span aria-hidden="true">←</span> All articles</a>
+  <a class="back-link" href="../../topics/"><span aria-hidden="true">←</span> All articles</a>
   <article>
     <header class="article-header">
-      <span class="category-tag quality">Quality</span>
+      <a class="category-tag quality" href="../../topics/quality/">Quality</a>
       <h1>How to Review AI Video Quality</h1>
       <p>Review a clip for temporal stability, motion, and the conditions under which it will actually be viewed.</p>
       <div class="metadata"><time datetime="2026-12-01">Dec 1, 2026</time><span aria-hidden="true">·</span><span>1 min read</span></div>
     </header>
+    <details class="article-toc">
+      <summary>On this page</summary>
+      <nav aria-label="On this page"><ol><li><a href="#section-1">Watch at playback speed first</a></li><li><a href="#section-2">Describe motion defects precisely</a></li><li><a href="#section-3">Review in the delivery format</a></li></ol></nav>
+    </details>
     
     <figure class="article-cover">
       <img src="../../../assets/canyon.webp" alt="A person stands at the bottom of an orange slot canyon beneath a shaft of light" fetchpriority="high">
       <figcaption>AI-generated illustration</figcaption>
     </figure>
+    <div class="prose"><section><h2 id="section-1" tabindex="-1">Watch at playback speed first</h2><p>Play the whole clip and note what distracts you. Pay attention to details that should stay stable, such as canyon textures, clothing edges, and ground shadows. Slow motion can help locate a defect. Judge whether it needs fixing at the actual playback speed and viewing size.</p></section><section><h2 id="section-2" tabindex="-1">Describe motion defects precisely</h2><p>Log the timestamp and the affected object. “At two seconds, the outline of the subject’s right hand changes abruptly” gives you a more useful reference than “the movement feels off.” Review subject, camera, and background movement separately before changing the prompt, reference frames, or edit.</p></section><section><h2 id="section-3" tabindex="-1">Review in the delivery format</h2><p>Crop to the final aspect ratio and check for subjects falling out of frame, compression banding in the shadows, and flickering fine detail. Mark the usable range of each candidate. If a defect only appears at the start or end, try trimming the shot before generating it again.</p></section></div>
     
-    <div class="prose"><section><h2>Watch at playback speed first</h2><p>Play the whole clip and note what distracts you. Pay attention to details that should stay stable, such as canyon textures, clothing edges, and ground shadows. Slow motion can help locate a defect. Judge whether it needs fixing at the actual playback speed and viewing size.</p></section><section><h2>Describe motion defects precisely</h2><p>Log the timestamp and the affected object. “At two seconds, the outline of the subject’s right hand changes abruptly” gives you a more useful reference than “the movement feels off.” Review subject, camera, and background movement separately before changing the prompt, reference frames, or edit.</p></section><section><h2>Review in the delivery format</h2><p>Crop to the final aspect ratio and check for subjects falling out of frame, compression banding in the shadows, and flickering fine detail. Mark the usable range of each candidate. If a defect only appears at the start or end, try trimming the shot before generating it again.</p></section></div>
   </article>
   <aside class="next-post">
     <a href="../can-an-ai-agent-pick-the-next-shot/"><span>Keep reading</span><strong>Can an AI agent pick the next shot? Try the edit test</strong><span class="next-arrow" aria-hidden="true">↗</span></a>

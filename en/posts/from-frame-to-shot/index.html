@@ -27,32 +27,37 @@
     <a href="../../../en/" class="brand" aria-label="Vemo Journal"><span>Vemo Studio</span><span class="brand-journal">Journal</span></a>
     <nav class="nav" aria-label="Menu" id="navigation">
       <a href="../../../en/">Home</a>
-      <a href="../../../en/#articles">Articles</a>
+      <a href="../../../en/topics/">Articles</a>
       <a href="../../../en/about/">About</a>
       <a href="https://vemostudio.vemodalen.chatgpt.site/en/">Back to Studio</a>
     </nav>
     <div class="header-tools">
       <button class="icon-button search-toggle" type="button" aria-label="Search" title="Search (Ctrl / ⌘ K)"><span class="magnifier" aria-hidden="true"></span></button>
-      <a class="language" href="../../../posts/from-frame-to-shot/" lang="zh-Hans"><span aria-hidden="true">◎</span>中文</a>
+      <a class="language" href="../../../posts/from-frame-to-shot/" lang="zh-Hans">中文</a>
       <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><span aria-hidden="true">☰</span></button>
     </div>
   </div>
 </header>
 
 <main id="main" class="frame article">
-  <a class="back-link" href="../../#articles"><span aria-hidden="true">←</span> All articles</a>
+  <a class="back-link" href="../../topics/"><span aria-hidden="true">←</span> All articles</a>
   <article>
     <header class="article-header">
-      <span class="category-tag workflow">Workflow</span>
+      <a class="category-tag workflow" href="../../topics/workflow/">Workflow</a>
       <h1>From a Still to a Shot</h1>
       <p>Set the composition with a keyframe, then break motion into parts you can control. Build a repeatable image-to-video workflow around one short shot.</p>
       <div class="metadata"><time datetime="2026-12-01">Dec 1, 2026</time><span aria-hidden="true">·</span><span>2 min read</span></div>
     </header>
+    <details class="article-toc">
+      <summary>On this page</summary>
+      <nav aria-label="On this page"><ol><li><a href="#section-1">Set your keyframe first</a></li><li><a href="#section-2">Give the camera and the scene one move each</a></li><li><a href="#section-3">Review candidates the same way</a></li></ol></nav>
+    </details>
     
     <figure class="article-cover">
       <img src="../../../assets/portal.webp" alt="A pale green rectangular portal floats above a dark field of volcanic rock" fetchpriority="high">
       <figcaption>AI-generated illustration</figcaption>
     </figure>
+    <div class="prose"><section><h2 id="section-1" tabindex="-1">Set your keyframe first</h2><p>Pick a four- to six-second shot and write down what the viewer should notice at the end. For the glowing portal on the cover, you might want the viewer to discover its reflection as the camera approaches. Set the portal’s position, horizon, light direction, and reflection in the still. Check that they make sense together before generating motion.</p></section><section><h2 id="section-2" tabindex="-1">Give the camera and the scene one move each</h2><p>Start with a slow push-in. Keep the portal anchored and have the fog drift across the frame. If the result looks like a zoom, check how foreground rocks shift relative to the portal. A push-in usually changes that parallax. A zoom alone keeps those spatial relationships fixed. Settle the camera move before adding changes in fog density or light.</p></section><section><h2 id="section-3" tabindex="-1">Review candidates the same way</h2><p>Watch each clip at playback speed, then inspect its first, middle, and last frames. Look for warped edges, jumps in the reflection, or a drifting horizon. Log the reference image, model version, duration, aspect ratio, and prompt. Record the seed when the tool exposes it. Use the one change that visibly improved the shot as the starting point for the next pass.</p></section></div>
     
     <figure class="shot-timeline">
       <figcaption><h2>Review points for a four-second shot</h2><p>These crops use the same keyframe. Review the generated clip at its start, middle, and end.</p></figcaption>
@@ -73,7 +78,6 @@
           <p>Check that the reflections on the water match the light from the portal.</p>
         </li></ol>
     </figure>
-    <div class="prose"><section><h2>Set your keyframe first</h2><p>Pick a four- to six-second shot and write down what the viewer should notice at the end. For the glowing portal on the cover, you might want the viewer to discover its reflection as the camera approaches. Set the portal’s position, horizon, light direction, and reflection in the still. Check that they make sense together before generating motion.</p></section><section><h2>Give the camera and the scene one move each</h2><p>Start with a slow push-in. Keep the portal anchored and have the fog drift across the frame. If the result looks like a zoom, check how foreground rocks shift relative to the portal. A push-in usually changes that parallax. A zoom alone keeps those spatial relationships fixed. Settle the camera move before adding changes in fog density or light.</p></section><section><h2>Review candidates the same way</h2><p>Watch each clip at playback speed, then inspect its first, middle, and last frames. Look for warped edges, jumps in the reflection, or a drifting horizon. Log the reference image, model version, duration, aspect ratio, and prompt. Record the seed when the tool exposes it. Use the one change that visibly improved the shot as the starting point for the next pass.</p></section></div>
   </article>
   <aside class="next-post">
     <a href="../consistency-between-shots/"><span>Keep reading</span><strong>Keeping Shots Consistent</strong><span class="next-arrow" aria-hidden="true">↗</span></a>

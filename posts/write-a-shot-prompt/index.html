@@ -27,34 +27,38 @@
     <a href="../../" class="brand" aria-label="Vemo Journal"><span>Vemo Studio</span><span class="brand-journal">Journal</span></a>
     <nav class="nav" aria-label="菜单" id="navigation">
       <a href="../../">首页</a>
-      <a href="../../#articles">文章</a>
+      <a href="../../topics/">文章</a>
       <a href="../../about/">关于</a>
       <a href="https://vemostudio.vemodalen.chatgpt.site/">返回工作室</a>
     </nav>
     <div class="header-tools">
       <button class="icon-button search-toggle" type="button" aria-label="搜索" title="搜索 (Ctrl / ⌘ K)"><span class="magnifier" aria-hidden="true"></span></button>
-      <a class="language" href="../../en/posts/write-a-shot-prompt/" lang="en"><span aria-hidden="true">◎</span>EN</a>
+      <a class="language" href="../../en/posts/write-a-shot-prompt/" lang="en">EN</a>
       <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="菜单"><span aria-hidden="true">☰</span></button>
     </div>
   </div>
 </header>
 
 <main id="main" class="frame article">
-  <a class="back-link" href="../../#articles"><span aria-hidden="true">←</span> 返回文章列表</a>
+  <a class="back-link" href="../../topics/"><span aria-hidden="true">←</span> 返回文章列表</a>
   <article>
     <header class="article-header">
-      <span class="category-tag prompt">提示词</span>
+      <a class="category-tag prompt" href="../../topics/prompt/">提示词</a>
       <h1>像写分镜一样写提示词</h1>
       <p>把景别、光源和运动写成可检查的指令，减少反复试词的成本。</p>
       <div class="metadata"><time datetime="2026-12-01">2026年12月1日</time><span aria-hidden="true">·</span><span>1 分钟阅读</span></div>
     </header>
+    <details class="article-toc">
+      <summary>本文目录</summary>
+      <nav aria-label="本文目录"><ol><li><a href="#section-1">先写摄像机能拍到什么</a></li><li><a href="#section-2">把抽象的风格词变成画面</a></li><li><a href="#section-3">每轮只调整一项</a></li></ol></nav>
+    </details>
     
     <figure class="article-cover">
       <img src="../../assets/cube.webp" alt="昏暗实验室内，一只半透明立方体发出紫蓝色光束" fetchpriority="high">
       <figcaption>AI 生成示意图</figcaption>
     </figure>
+    <div class="prose"><section><h2 id="section-1" tabindex="-1">先写摄像机能拍到什么</h2><p>从主体的位置和景别写起，再补光源和运动。例如：“固定中景。磨砂立方体停在实验台中央。一束蓝光穿过上方薄雾，背景里的琥珀色指示灯保持常亮。”这四项可以逐个在生成结果中核对。</p></section><section><h2 id="section-2" tabindex="-1">把抽象的风格词变成画面</h2><p>想要悬疑感，可以指定边缘光、暗部留白或延迟显露主体。想突出材料，可以描述边缘反射和细小刮痕。先挑最能支持镜头目标的一两项，留出空间测试它们的效果。</p></section><section><h2 id="section-3" tabindex="-1">每轮只调整一项</h2><p>保留参考图和其他设置，把“固定中景”改成“缓慢向前推进的中景”，再比较画幅变化和前后景相对位移。如果工具无法锁定种子，多看几条候选，避免把随机差异误判成某个词的效果。</p></section></div>
     
-    <div class="prose"><section><h2>先写摄像机能拍到什么</h2><p>从主体的位置和景别写起，再补光源和运动。例如：“固定中景。磨砂立方体停在实验台中央。一束蓝光穿过上方薄雾，背景里的琥珀色指示灯保持常亮。”这四项可以逐个在生成结果中核对。</p></section><section><h2>把抽象的风格词变成画面</h2><p>想要悬疑感，可以指定边缘光、暗部留白或延迟显露主体。想突出材料，可以描述边缘反射和细小刮痕。先挑最能支持镜头目标的一两项，留出空间测试它们的效果。</p></section><section><h2>每轮只调整一项</h2><p>保留参考图和其他设置，把“固定中景”改成“缓慢向前推进的中景”，再比较画幅变化和前后景相对位移。如果工具无法锁定种子，多看几条候选，避免把随机差异误判成某个词的效果。</p></section></div>
   </article>
   <aside class="next-post">
     <a href="../review-video-quality/"><span>继续阅读</span><strong>怎样评估一段 AI 视频</strong><span class="next-arrow" aria-hidden="true">↗</span></a>

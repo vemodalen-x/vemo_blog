@@ -27,32 +27,37 @@
     <a href="../../" class="brand" aria-label="Vemo Journal"><span>Vemo Studio</span><span class="brand-journal">Journal</span></a>
     <nav class="nav" aria-label="菜单" id="navigation">
       <a href="../../">首页</a>
-      <a href="../../#articles">文章</a>
+      <a href="../../topics/">文章</a>
       <a href="../../about/">关于</a>
       <a href="https://vemostudio.vemodalen.chatgpt.site/">返回工作室</a>
     </nav>
     <div class="header-tools">
       <button class="icon-button search-toggle" type="button" aria-label="搜索" title="搜索 (Ctrl / ⌘ K)"><span class="magnifier" aria-hidden="true"></span></button>
-      <a class="language" href="../../en/posts/from-frame-to-shot/" lang="en"><span aria-hidden="true">◎</span>EN</a>
+      <a class="language" href="../../en/posts/from-frame-to-shot/" lang="en">EN</a>
       <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="菜单"><span aria-hidden="true">☰</span></button>
     </div>
   </div>
 </header>
 
 <main id="main" class="frame article">
-  <a class="back-link" href="../../#articles"><span aria-hidden="true">←</span> 返回文章列表</a>
+  <a class="back-link" href="../../topics/"><span aria-hidden="true">←</span> 返回文章列表</a>
   <article>
     <header class="article-header">
-      <span class="category-tag workflow">工作流</span>
+      <a class="category-tag workflow" href="../../topics/workflow/">工作流</a>
       <h1>从单帧到镜头</h1>
       <p>先用关键帧确定画面，再把运动拆成可控的部分。用一个短镜头建立可复用的图生视频流程。</p>
       <div class="metadata"><time datetime="2026-12-01">2026年12月1日</time><span aria-hidden="true">·</span><span>2 分钟阅读</span></div>
     </header>
+    <details class="article-toc">
+      <summary>本文目录</summary>
+      <nav aria-label="本文目录"><ol><li><a href="#section-1">先确定关键帧</a></li><li><a href="#section-2">给摄影机和场景各分配一个动作</a></li><li><a href="#section-3">用同一套方法选片</a></li></ol></nav>
+    </details>
     
     <figure class="article-cover">
       <img src="../../assets/portal.webp" alt="黑色岩原上悬浮着一座发出浅绿色光芒的矩形门" fetchpriority="high">
       <figcaption>AI 生成示意图</figcaption>
     </figure>
+    <div class="prose"><section><h2 id="section-1" tabindex="-1">先确定关键帧</h2><p>挑一个四到六秒的镜头，并写下观众在结尾应该注意到什么。以封面的发光门为例，可以把目标定为“随着镜头靠近，观众发现水中先出现反光”。先把门的位置、地平线、光源方向和反光范围定在关键帧里。检查它们之间的关系，再进入视频生成。</p></section><section><h2 id="section-2" tabindex="-1">给摄影机和场景各分配一个动作</h2><p>第一轮只测试缓慢前推，让门保持静止，薄雾横向移动。生成结果如果把前推做成了变焦，可以检查前景石块与远处门框的相对位移。前推通常会改变这种视差，单纯变焦不会。先确定摄影机运动，再加入雾量变化或光线脉动。</p></section><section><h2 id="section-3" tabindex="-1">用同一套方法选片</h2><p>把候选片段按自然速度看一遍，然后检查起始帧、中间帧和结束帧。留意门框是否扭曲、反光是否跳变、地平线是否意外漂移。记录参考图、模型版本、时长、比例和提示词。在工具支持的情况下也记录种子。把明显改善结果的那一次改动写进下一轮的生成记录。</p></section></div>
     
     <figure class="shot-timeline">
       <figcaption><h2>四秒镜头的检查点</h2><p>同一张关键帧的局部放大示意。建议对照检查生成片段的起点、中段和终点。</p></figcaption>
@@ -73,7 +78,6 @@
           <p>确认水面的反光和门框光源一致。</p>
         </li></ol>
     </figure>
-    <div class="prose"><section><h2>先确定关键帧</h2><p>挑一个四到六秒的镜头，并写下观众在结尾应该注意到什么。以封面的发光门为例，可以把目标定为“随着镜头靠近，观众发现水中先出现反光”。先把门的位置、地平线、光源方向和反光范围定在关键帧里。检查它们之间的关系，再进入视频生成。</p></section><section><h2>给摄影机和场景各分配一个动作</h2><p>第一轮只测试缓慢前推，让门保持静止，薄雾横向移动。生成结果如果把前推做成了变焦，可以检查前景石块与远处门框的相对位移。前推通常会改变这种视差，单纯变焦不会。先确定摄影机运动，再加入雾量变化或光线脉动。</p></section><section><h2>用同一套方法选片</h2><p>把候选片段按自然速度看一遍，然后检查起始帧、中间帧和结束帧。留意门框是否扭曲、反光是否跳变、地平线是否意外漂移。记录参考图、模型版本、时长、比例和提示词。在工具支持的情况下也记录种子。把明显改善结果的那一次改动写进下一轮的生成记录。</p></section></div>
   </article>
   <aside class="next-post">
     <a href="../consistency-between-shots/"><span>继续阅读</span><strong>让相邻镜头保持一致</strong><span class="next-arrow" aria-hidden="true">↗</span></a>
