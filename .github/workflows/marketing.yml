@@ -29,6 +29,12 @@ jobs:
         run: |
           python -m marketing.agent plan --out marketing-out
           python -m marketing.agent campaign --slug latest --out marketing-out
+      - name: Verify closed loop on isolated synthetic data
+        run: |
+          python -m marketing.loop --db "${{ runner.temp }}/vemo-synthetic.sqlite" import marketing/fixtures/synthetic_daily.csv
+          python -m marketing.loop --db "${{ runner.temp }}/vemo-synthetic.sqlite" review --end 2026-12-07 --out "${{ runner.temp }}/vemo-synthetic-review"
+          test -f "${{ runner.temp }}/vemo-synthetic-review/dashboard.html"
+          test -f "${{ runner.temp }}/vemo-synthetic-review/next-campaign/can-an-ai-agent-pick-the-next-shot/optimization.md"
       - uses: actions/upload-artifact@v4
         with:
           name: vemo-marketing-review

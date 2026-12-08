@@ -57,3 +57,7 @@ The weekly GitHub workflow runs at 01:00 UTC each Monday (09:00 Singapore), and 
 Baseline is a creative and distribution assistant, not a fully autonomous CMO. It has no social platform posting, paid advertising, automated scraping, subscriber import, or unreviewed newsletter sending. SEO opportunities and editorial scores require human validation. Treat LLM outputs as drafts; a reviewer owns claims, sources, consent, legal compliance and channel-specific policy.
 
 Roadmap: first-party analytics ingestion (consent aware), search demand signal adapters, performance feedback into editable idea scores, richer approval UI, guarded social publishing adapters.
+
+## v2: measured growth loop
+
+See [Growth loop v2](LOOP.md) for private aggregate ingestion, weekly review, proposed next campaigns, and experiment decisions.
