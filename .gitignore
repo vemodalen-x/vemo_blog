@@ -5,3 +5,8 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+/marketing-private/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

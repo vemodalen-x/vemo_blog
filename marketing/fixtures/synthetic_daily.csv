@@ -1,0 +1,15 @@
+day,provider,campaign,channel,metric,value
+2026-12-01,gsc,vemo_can_an_ai_agent_pick_the_next_shot,google,impressions,100
+2026-12-01,gsc,vemo_can_an_ai_agent_pick_the_next_shot,google,clicks,1
+2026-12-02,gsc,vemo_can_an_ai_agent_pick_the_next_shot,google,impressions,100
+2026-12-02,gsc,vemo_can_an_ai_agent_pick_the_next_shot,google,clicks,1
+2026-12-03,gsc,vemo_can_an_ai_agent_pick_the_next_shot,google,impressions,100
+2026-12-03,gsc,vemo_can_an_ai_agent_pick_the_next_shot,google,clicks,1
+2026-12-04,gsc,vemo_can_an_ai_agent_pick_the_next_shot,google,impressions,100
+2026-12-04,gsc,vemo_can_an_ai_agent_pick_the_next_shot,google,clicks,1
+2026-12-05,gsc,vemo_can_an_ai_agent_pick_the_next_shot,google,impressions,100
+2026-12-05,gsc,vemo_can_an_ai_agent_pick_the_next_shot,google,clicks,1
+2026-12-06,gsc,vemo_can_an_ai_agent_pick_the_next_shot,google,impressions,100
+2026-12-06,gsc,vemo_can_an_ai_agent_pick_the_next_shot,google,clicks,1
+2026-12-07,gsc,vemo_can_an_ai_agent_pick_the_next_shot,google,impressions,100
+2026-12-07,gsc,vemo_can_an_ai_agent_pick_the_next_shot,google,clicks,1
